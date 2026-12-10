@@ -114,6 +114,29 @@ export function armClickCheck([sel, text]) {
   return b.nodeType === 1 ? `${sel} > :nth-child(${[...root.children].indexOf(b) + 1})` : sel;
 }
 
+// Real installed browsers (opt-in, run.mjs --channel or HARNESS_CHANNEL): Playwright launches the installed
+// Google Chrome or Microsoft Edge through its `channel` option instead of the bundled Chromium.
+const CHANNEL_RE = /^(chrome|msedge)(-beta|-dev|-canary)?$/;
+
+/**
+ * Why this channel cannot run here, or null. A channel is a Chromium launch option. macOS is refused: the
+ * adapter activates the browser app by a path substring of the bundled browser (drivers/macos.mjs appOf).
+ * @param {{os: string, browser: string, channel?: string}} a @returns {string|null}
+ */
+export function channelError({os, browser, channel}) {
+  if (!channel) return null;
+  if (!CHANNEL_RE.test(channel)) return `unknown --channel ${JSON.stringify(channel)}; known: chrome, msedge (and their -beta, -dev, -canary)`;
+  if (browser !== 'chromium') return `--channel ${channel} needs --browser chromium, not ${browser}`;
+  if (os !== 'windows' && os !== 'linux') return `--channel is not supported on ${os}`;
+  return null;
+}
+
+/** The browser name of cell ids, Record files and the plan: the channel when one is set, else the browser. */
+export const browserLabel = (browser, channel) => channel || browser;
+
+/** Playwright launch options: the adapter's own, plus the channel when one is set. */
+export const launchOptions = (adapter, browser, channel) => ({...adapter.launchOpts(browser), ...(channel ? {channel} : {})});
+
 const firstLine = (e) => String((e && e.message) || e).split('\n')[0].slice(0, 300);
 
 // The harness repo root, not the process cwd.
@@ -190,7 +213,7 @@ async function runTarget(adapter, sc, target, o, cell, keys, env) {
   let fatal = null;
   try {
     await adapter.selectIme(o.lang);
-    browser = await playwright[o.browser].launch(adapter.launchOpts(o.browser));
+    browser = await playwright[o.browser].launch(launchOptions(adapter, o.browser, o.channel));
     env.browserVersion = browser.version();
     const page = await (await browser.newContext({viewport: null})).newPage();
     page.on('pageerror', (e) => errors.push('pageerror: ' + String((e && e.stack) || e).slice(0, 300)));
@@ -263,7 +286,9 @@ async function runTarget(adapter, sc, target, o, cell, keys, env) {
  * @param {any} adapter OsAdapter
  * @param {any} sc Scenario
  * @param {{lang: string, browser: string, rep: number, lexicalUrl: string|null, controlUrl: string,
- *   lexicalCommit?: string, lexicalBuild?: string, harnessCommit?: string, settleMs?: number}} o
+ *   lexicalCommit?: string, lexicalBuild?: string, harnessCommit?: string, settleMs?: number, channel?: string}} o
+ *   With o.channel (a real installed browser) cell.browser is the channel, env.browser stays the Playwright
+ *   browser, and env.channel names the channel. env.browserVersion is what the launched browser reports.
  */
 export async function runCell(adapter, sc, o) {
   const harness = {keysSent: [], setupError: null, fatal: null, notes: ''};
@@ -273,12 +298,13 @@ export async function runCell(adapter, sc, o) {
     os: adapter.name, image: 'unknown', ime: 'unknown', imeVersion: 'unknown',
     ...e,
     browser: o.browser,
+    ...(o.channel ? {channel: o.channel} : {}),
     browserVersion: 'unknown',
     lexicalCommit: o.lexicalCommit ?? process.env.LEXICAL_COMMIT ?? 'unknown',
     lexicalBuild: o.lexicalBuild ?? 'unknown',
     harnessCommit: o.harnessCommit ?? process.env.GITHUB_SHA ?? gitHead() ?? 'unknown',
   };
-  const cell = {scen: sc.id, lang: o.lang, os: adapter.name, ime: env.ime, browser: o.browser};
+  const cell = {scen: sc.id, lang: o.lang, os: adapter.name, ime: env.ime, browser: browserLabel(o.browser, o.channel)};
   const rec = {cell, rep: o.rep, env, control: emptyControl(), lexical: emptyLexical(), harness};
 
   try {

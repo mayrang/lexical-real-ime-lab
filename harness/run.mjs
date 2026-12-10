@@ -1,6 +1,11 @@
 // CLI: node harness/run.mjs --os <macos|linux|windows|android> --browser <b> --group <g> --langs ko,ja,zh
 //        --reps 3 --lexical-url <u> --out <dir> [--control-url <u>] [--scen <id>]
-//        [--playgrounds <dir>] [--main-playground <dir>] [--replay-port 3015]
+//        [--playgrounds <dir>] [--main-playground <dir>] [--replay-port 3015] [--channel <chrome|msedge>]
+// --channel (or the environment variable HARNESS_CHANNEL; desktop, --browser chromium, not macOS): run the real
+// installed Google Chrome or Microsoft Edge through Playwright's channel instead of the bundled Chromium. The
+// Records and the plan then carry the channel as the browser (cell.browser, file names: ...-chrome-r1.json), so
+// they do not collide with bundled-Chromium cells; env.browser stays chromium, env.channel and env.browserVersion
+// name the real browser. Scenario filters (`only`, skip) still see chromium.
 // Writes <dir>/<scen>-<lang>-<browser>-r<n>.json for every cell and repetition, and <dir>/planned-<group>.json (the plan).
 // Android: browser is always chrome, scenarios with steps run; desktop: scenarios with keys run.
 // The other kind is skipped, so one --group list serves every platform. Scenarios with `only` run only there,
@@ -12,7 +17,7 @@ import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {parseArgs} from 'node:util';
 import {join} from 'node:path';
 import {GROUPS, scenariosFor, runsOn, runsCell, planCells, variantId} from './scenarios/index.mjs';
-import {runCell} from './drivers/desktop.mjs';
+import {runCell, channelError, browserLabel} from './drivers/desktop.mjs';
 import {serve} from './serve.mjs';
 
 const {values: v} = parseArgs({
@@ -30,6 +35,7 @@ const {values: v} = parseArgs({
     playgrounds: {type: 'string', default: 'playgrounds'},
     'main-playground': {type: 'string', default: 'playground'},
     'replay-port': {type: 'string', default: '3015'},
+    channel: {type: 'string'},
   },
 });
 
@@ -46,6 +52,16 @@ if (!GROUPS.includes(v.group)) {
 
 const isAndroid = v.os === 'android';
 const browser = isAndroid ? 'chrome' : (v.browser ?? 'chromium');
+const channel = v.channel ?? process.env.HARNESS_CHANNEL ?? '';
+{
+  const err = channelError({os: v.os, browser, channel});
+  if (err) {
+    console.error(err);
+    process.exit(2);
+  }
+}
+// The browser name in cell ids, file names and the plan.
+const label = browserLabel(browser, channel);
 const controlUrl = v['control-url']
   ?? (isAndroid ? 'http://127.0.0.1:3014/control.html' : new URL('./page/control.html', import.meta.url).href);
 const android = isAndroid ? await import('./drivers/android.mjs') : null;
@@ -85,7 +101,7 @@ function variantsOf(sc) {
 // The plan: every cell this run will write, and the cells a scenario's skip(cell) drops. report.mjs reads it
 // (planned-<group>.json next to the Records; one file per group, since the groups share --out) to count planned
 // cells that wrote no Record (H3) and to list skipped cells.
-const plan = {...planCells(scenarios, {os: v.os, browser, ime, langs}), group: v.group, reps: Number(v.reps)};
+const plan = {...planCells(scenarios, {os: v.os, browser, ime, langs, label}), group: v.group, reps: Number(v.reps)};
 writeFileSync(join(v.out, `planned-${v.group}.json`), JSON.stringify(plan, null, 1));
 
 for (const sc of scenarios) {
@@ -102,13 +118,14 @@ for (const sc of scenarios) {
         .filter((lang) => runsCell(sc, {scen: sc.id, lang, os: v.os, browser, ime}));
       for (const lang of runLangs) {
         for (let rep = 1; rep <= Number(v.reps); rep++) {
-          const o = {lang, browser, rep, lexicalUrl: t.lexicalUrl, controlUrl, lexicalCommit: t.lexicalCommit, lexicalBuild: t.build};
+          const o = {lang, browser, rep, lexicalUrl: t.lexicalUrl, controlUrl, lexicalCommit: t.lexicalCommit, lexicalBuild: t.build,
+            ...(channel ? {channel} : {})};
           // A missing build is a harness fault: the Record has only the cell, so the judge says inconclusive.
           const rec = missing
-            ? {cell: {scen: id, lang, os: v.os, ime: ime ?? 'unknown', browser}, rep, harness: {fatal: missing}}
+            ? {cell: {scen: id, lang, os: v.os, ime: ime ?? 'unknown', browser: label}, rep, harness: {fatal: missing}}
             : isAndroid ? await android.runAndroidCell(sc, o) : await runCell(adapter, sc, o);
           rec.cell.scen = id;
-          const file = join(v.out, `${id}-${lang}-${browser}-r${rep}.json`);
+          const file = join(v.out, `${id}-${lang}-${label}-r${rep}.json`);
           writeFileSync(file, JSON.stringify(rec, null, 1));
           console.log(`${file}${rec.harness.fatal ? ' FATAL ' + rec.harness.fatal : ''}${rec.harness.setupError ? ' SETUP ' + rec.harness.setupError : ''}`);
         }

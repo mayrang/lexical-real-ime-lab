@@ -5,6 +5,8 @@ import {scenariosFor, runsOn, planCells} from '../scenarios/index.mjs';
 import {SETUPS, HALVES, ACTS, INJ_KINDS, shape, checkState, installExtra, pageState, clickPoint, inject} from '../scenarios/fsm.mjs';
 import {installLogger, snapshot} from '../page/collect.js';
 import {isRunnerToken} from '../scenarios/vocab.mjs';
+import {channelError, browserLabel, launchOptions} from '../drivers/desktop.mjs';
+import windows from '../drivers/windows.mjs';
 
 const fsm = scenariosFor('fsm');
 const ids = fsm.map((s) => s.id);
@@ -203,4 +205,28 @@ test('fsm inject (page side): composing comes from the last composition event; f
   } finally {
     await b.close();
   }
+});
+
+test('real browsers (--channel): launch options, cell label, plan, refusals', () => {
+  assert.deepEqual(launchOptions(windows, 'chromium', ''), {headless: false});
+  assert.deepEqual(launchOptions(windows, 'chromium', undefined), windows.launchOpts('chromium'));
+  assert.deepEqual(launchOptions(windows, 'chromium', 'msedge'), {headless: false, channel: 'msedge'});
+  assert.equal(browserLabel('chromium', ''), 'chromium');
+  assert.equal(browserLabel('chromium', 'chrome'), 'chrome');
+  assert.equal(channelError({os: 'windows', browser: 'chromium', channel: ''}), null);
+  assert.equal(channelError({os: 'macos', browser: 'webkit'}), null);
+  for (const channel of ['chrome', 'msedge', 'chrome-beta', 'msedge-dev']) {
+    assert.equal(channelError({os: 'windows', browser: 'chromium', channel}), null);
+    assert.equal(channelError({os: 'linux', browser: 'chromium', channel}), null);
+  }
+  assert.match(channelError({os: 'windows', browser: 'chromium', channel: 'safari'}), /unknown --channel/);
+  assert.match(channelError({os: 'windows', browser: 'firefox', channel: 'chrome'}), /needs --browser chromium/);
+  assert.match(channelError({os: 'macos', browser: 'chromium', channel: 'chrome'}), /not supported on macos/);
+  assert.match(channelError({os: 'android', browser: 'chrome', channel: 'chrome'}), /needs --browser chromium/);
+  // The plan carries the label; the scenario filters still see chromium.
+  const real = planCells(fsm, {os: 'windows', browser: 'chromium', langs: ['ko', 'ja'], label: 'chrome'});
+  const bundled = planCells(fsm, {os: 'windows', browser: 'chromium', langs: ['ko', 'ja']});
+  assert.equal(real.planned.length, bundled.planned.length);
+  assert.ok(real.planned.every((c) => c.browser === 'chrome'));
+  assert.ok(bundled.planned.every((c) => c.browser === 'chromium'));
 });
