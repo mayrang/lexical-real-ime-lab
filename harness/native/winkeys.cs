@@ -1,6 +1,6 @@
 // Send OS-level input on Windows so the real IME composes.
 // Build: csc /nologo /out:winkeys.exe winkeys.cs   (C# 5, .NET Framework csc)
-// usage: winkeys [--info] [--activate TITLE_SUBSTR] [--layout KLID] [--hangul] [--imeon]
+// usage: winkeys [--info] [--activate TITLE_SUBSTR] [--layout KLID] [--hangul] [--imeon] [--zhon]
 //                [--delay MS] tokens...
 // tokens (harness/scenarios/vocab.mjs): a-z 0-9, SP RET BS ESC TAB LEFT RIGHT UP DOWN,
 //   ASTERISK HASH MINUS PERIOD COMMA BACKTICK, MOD+<k> (Ctrl), SHIFT+<k>, WAIT:ms; and VK:0xNN, CLICK:x,y, INFO.
@@ -241,6 +241,18 @@ static class P {
         if (ImeCtl(3, 0) == 0) { ImeCtl(4, 8); Thread.Sleep(200); acts.Add("setsmode"); }
         State("imeon", o0, c0, s0, acts);
         Info("after-imeon");
+        continue;
+      }
+      if (t == "--zhon") {
+        // Simplified Chinese (Microsoft Pinyin): open the IME and select Chinese mode (IME_CMODE_NATIVE = 1).
+        // Shift toggles Chinese/English in this IME, so the mode is set through the IME window, not with a key.
+        var acts = new List<string>();
+        int o0 = ImeCtl(5, 0), c0 = ImeCtl(1, 0), s0 = ImeCtl(3, 0);
+        if (ImeCtl(5, 0) != 1) { ImeCtl(6, 1); Thread.Sleep(200); acts.Add("setopen"); } // IMC_SETOPENSTATUS
+        int zc = ImeCtl(1, 0);
+        if (zc < 0 || (zc & 1) == 0) { ImeCtl(2, (zc < 0 ? 0 : zc) | 1); Thread.Sleep(200); acts.Add("setconv"); }
+        State("zhon", o0, c0, s0, acts);
+        Info("after-zhon");
         continue;
       }
       if (t.StartsWith("CLICK:")) {

@@ -1,7 +1,7 @@
 // Windows OsAdapter: real SendInput keys and clicks plus keyboard layout and IME mode selection through the
 // small C# tool harness/native/winkeys.cs (build: csc /nologo /out:harness/native/winkeys.exe harness/native/winkeys.cs).
 // Runs natively on the runner (an interactive session), browsers headed. The workflow adds ko-KR and ja-JP
-// with Set-WinUserLanguageList. Chinese is out of scope on Windows (the job passes --langs ko,ja).
+// with Set-WinUserLanguageList. Chinese (Microsoft Pinyin) is supported on the win-zh branch only, for local runs.
 //
 // Lessons from the spike (spike-win.mjs on the windows branch, 48/48 Korean on windows-2022/2025):
 // - Find the browser window by a unique document.title token and activate it before each winkeys call.
@@ -19,17 +19,19 @@ const WINKEYS = process.env.WINKEYS ?? fileURLToPath(new URL('../native/winkeys.
 
 // Keyboard layout IDs (KLID) and the winkeys mode switch per language (copied from spike-win.mjs CFG).
 export const LATIN = '00000409';
-export const LAYOUT = {ko: '00000412', ja: '00000411'};
-export const MODE = {ko: '--hangul', ja: '--imeon'};
+// zh: Microsoft Pinyin (Simplified Chinese, 00000804). Added on the win-zh branch for a local Windows run.
+export const LAYOUT = {ko: '00000412', ja: '00000411', zh: '00000804'};
+export const MODE = {ko: '--hangul', ja: '--imeon', zh: '--zhon'};
 
 // Warm-up keys per IME (spike-win.mjs CFG.warm). Each one ends with an empty field.
 export const WARM = {
   ko: ['g', 'k', 'SP', 'BS', 'BS', 'BS'],
   ja: ['k', 'a', 'RET', 'BS'],
+  zh: ['n', 'i', 'SP', 'BS'],
 };
 
-// IME DLL folders whose file versions go into env.imeVersion.
-const IME_DIR = {ko: 'IMEKR', ja: 'IMEJP'};
+// IME DLL folders (under System32) whose file versions go into env.imeVersion.
+const IME_DIR = {ko: 'IME\\IMEKR', ja: 'IME\\IMEJP', zh: 'InputMethod\\CHS'};
 
 /** Harness tokens go to winkeys as they are (winkeys knows MOD+ = Ctrl and the symbol tokens). @param {string[]} tokens */
 export function toWinkeys(tokens) {
@@ -39,7 +41,8 @@ export function toWinkeys(tokens) {
 
 // The IME state each mode switch enforces (winkeys.cs): Korean conversion NATIVE (0x1); Japanese open,
 // conversion NATIVE|FULLSHAPE|ROMAN (0x19), and sentence mode PHRASEPREDICT (0x8) where it was NONE (0x0).
-const ENFORCED = {ko: 'conv|=0x1', ja: 'open,conv|=0x19,smode0>0x8'};
+// Chinese open, conversion NATIVE (0x1).
+const ENFORCED = {ko: 'conv|=0x1', ja: 'open,conv|=0x19,smode0>0x8', zh: 'open,conv|=0x1'};
 
 /** IME identity: layout KLID, mode, and the state the mode switch enforces, e.g. "00000412+hangul(conv|=0x1)". */
 export function imeOf(lang) {
@@ -78,7 +81,7 @@ export function imeVersionOf(lang) {
   let files = 'unknown';
   if (IME_DIR[lang]) {
     try {
-      const ps = `Get-ChildItem "$env:WINDIR\\System32\\IME\\${IME_DIR[lang]}" -Filter *.dll | Select-Object -First 3 | ` +
+      const ps = `Get-ChildItem "$env:WINDIR\\System32\\${IME_DIR[lang]}" -Filter *.dll | Select-Object -First 3 | ` +
         `ForEach-Object { $_.Name + '=' + $_.VersionInfo.FileVersion }`;
       const out = execFileSync('powershell', ['-NoProfile', '-Command', ps], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], timeout: 30000});
       files = out.trim().split(/\r?\n/).filter(Boolean).join(' ') || 'unknown';

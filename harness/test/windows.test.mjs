@@ -7,9 +7,9 @@ import {isRunnerToken} from '../scenarios/vocab.mjs';
 
 const CS = readFileSync(new URL('../native/winkeys.cs', import.meta.url), 'utf8');
 
-test('한국어·일본어 시나리오의 키를 winkeys로 보낼 수 있다', () => {
+test('한국어·일본어·중국어 시나리오의 키를 winkeys로 보낼 수 있다', () => {
   for (const sc of allScenarios()) {
-    for (const lang of sc.langs.filter((l) => l !== 'zh')) {
+    for (const lang of sc.langs) {
       if (sc.keys) assert.doesNotThrow(() => toWinkeys(sc.keys(lang).filter((t) => !isRunnerToken(t))), `${sc.id}/${lang}`);
     }
   }
@@ -29,16 +29,19 @@ test('winkeys.cs가 vocab 토큰을 안다', () => {
 
 test('언어마다 레이아웃, 모드, 예열 키가 있다', () => {
   assert.equal(LATIN, '00000409');
-  assert.deepEqual(LAYOUT, {ko: '00000412', ja: '00000411'});
-  assert.deepEqual(MODE, {ko: '--hangul', ja: '--imeon'});
-  for (const l of ['ko', 'ja']) assert.doesNotThrow(() => toWinkeys(WARM[l]));
+  assert.deepEqual(LAYOUT, {ko: '00000412', ja: '00000411', zh: '00000804'});
+  assert.deepEqual(MODE, {ko: '--hangul', ja: '--imeon', zh: '--zhon'});
+  for (const l of ['ko', 'ja', 'zh']) assert.doesNotThrow(() => toWinkeys(WARM[l]));
+  for (const m of Object.values(MODE)) assert.match(CS, new RegExp(`t == "${m}"`), m);
   assert.equal(imeOf('ko'), '00000412+hangul(conv|=0x1)');
   assert.equal(imeOf('ja'), '00000411+imeon(open,conv|=0x19,smode0>0x8)');
-  assert.equal(imeOf('zh'), 'unknown');
+  assert.equal(imeOf('zh'), '00000804+zhon(open,conv|=0x1)');
+  assert.equal(imeOf('fr'), 'unknown');
 });
 
-test('중국어는 고를 수 없다', async () => {
-  await assert.rejects(windowsAdapter().selectIme('zh'), /no keyboard layout for zh/);
+test('레이아웃이 없는 언어는 고를 수 없다', async () => {
+  await assert.doesNotReject(windowsAdapter().selectIme('zh'));
+  await assert.rejects(windowsAdapter().selectIme('fr'), /no keyboard layout for fr/);
 });
 
 test('Firefox만 focusmanager.testmode를 끈다', () => {
