@@ -1,0 +1,538 @@
+# Real IME report
+
+실행 308회, 칸 308개. pass 223, fail 55, flaky 0, inconclusive 0, harness 30.
+
+시나리오의 skip(cell)으로 돌리지 않은 칸: 0개 (칸 수에 들지 않음).
+
+## windows
+
+| ime | browser | pass | fail | flaky | inconclusive | harness |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00000804+zhon(open,conv\|=0x1) | chrome | 58 | 13 | 0 | 0 | 6 |
+| 00000804+zhon(open,conv\|=0x1) | chromium | 58 | 13 | 0 | 0 | 6 |
+| 00000804+zhon(open,conv\|=0x1) | firefox | 49 | 16 | 0 | 0 | 12 |
+| 00000804+zhon(open,conv\|=0x1) | msedge | 58 | 13 | 0 | 0 | 6 |
+
+### windows 층별 실패, 칸 수 (흔들림 포함)
+
+| ime | browser | L1 | L2 | L5 |
+| --- | --- | --- | --- | --- |
+| 00000804+zhon(open,conv\|=0x1) | chrome | 2 | 13 | 0 |
+| 00000804+zhon(open,conv\|=0x1) | chromium | 2 | 13 | 0 |
+| 00000804+zhon(open,conv\|=0x1) | firefox | 0 | 16 | 0 |
+| 00000804+zhon(open,conv\|=0x1) | msedge | 2 | 13 | 0 |
+
+## 통과하지 못한 칸
+
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni'hao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-after-end-boldclick-zh-chrome-r1.json (fail)
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni'hao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-after-end-boldclick-zh-chromium-r1.json (fail)
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abnihao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-after-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni'hao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-after-end-boldclick-zh-msedge-r1.json (fail)
+- fsm-after-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab你好你好" != expected "ab你好"
+  - firstDiff: at 4: expected "" actual "你"
+  - 기록: windows-firefox-fsm-after-inj-fmt-zh-firefox-r1.json (fail)
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-after-mid-boldclick-zh-chrome-r1.json (fail)
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-after-mid-boldclick-zh-chromium-r1.json (fail)
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-after-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-after-mid-boldclick-zh-msedge-r1.json (fail)
+- fsm-after-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好abni" != expected "ab你好"
+  - 기록: windows-firefox-fsm-after-mid-click-zh-firefox-r1.json (harness)
+- fsm-after-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-chrome-fsm-after-mid-left-zh-chrome-r1.json (harness)
+- fsm-after-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-chromium-fsm-after-mid-left-zh-chromium-r1.json (harness)
+- fsm-after-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-firefox-fsm-after-mid-left-zh-firefox-r1.json (harness)
+- fsm-after-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-msedge-fsm-after-mid-left-zh-msedge-r1.json (harness)
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-boldin-mid-boldclick-zh-chrome-r1.json (fail)
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-boldin-mid-boldclick-zh-chromium-r1.json (fail)
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-boldin-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-boldin-mid-boldclick-zh-msedge-r1.json (fail)
+- fsm-boldin-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好abni" != expected "ab你好"
+  - 기록: windows-firefox-fsm-boldin-mid-click-zh-firefox-r1.json (harness)
+- fsm-boldin-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-chrome-fsm-boldin-mid-left-zh-chrome-r1.json (harness)
+- fsm-boldin-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-chromium-fsm-boldin-mid-left-zh-chromium-r1.json (harness)
+- fsm-boldin-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-firefox-fsm-boldin-mid-left-zh-firefox-r1.json (harness)
+- fsm-boldin-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-msedge-fsm-boldin-mid-left-zh-msedge-r1.json (harness)
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni'hao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-empty-end-boldclick-zh-chrome-r1.json (fail)
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni'hao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-empty-end-boldclick-zh-chromium-r1.json (fail)
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "nihao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-empty-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni'hao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-empty-end-boldclick-zh-msedge-r1.json (fail)
+- fsm-empty-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "你好你好" != expected "你好"
+  - firstDiff: at 2: expected "" actual "你"
+  - 기록: windows-firefox-fsm-empty-inj-fmt-zh-firefox-r1.json (fail)
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-empty-mid-boldclick-zh-chrome-r1.json (fail)
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-empty-mid-boldclick-zh-chromium-r1.json (fail)
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-empty-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-empty-mid-boldclick-zh-msedge-r1.json (fail)
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "ni" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-empty-mid-click-zh-chrome-r1.json (fail)
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "ni" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-empty-mid-click-zh-chromium-r1.json (fail)
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ni好" != expected "你好"
+  - 기록: windows-firefox-fsm-empty-mid-click-zh-firefox-r1.json (harness)
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "ni" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-empty-mid-click-zh-msedge-r1.json (fail)
+- fsm-empty-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "你好i" != expected "你好"
+  - 기록: windows-chrome-fsm-empty-mid-left-zh-chrome-r1.json (harness)
+- fsm-empty-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "你好i" != expected "你好"
+  - 기록: windows-chromium-fsm-empty-mid-left-zh-chromium-r1.json (harness)
+- fsm-empty-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "你好i" != expected "你好"
+  - 기록: windows-firefox-fsm-empty-mid-left-zh-firefox-r1.json (harness)
+- fsm-empty-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "你好i" != expected "你好"
+  - 기록: windows-msedge-fsm-empty-mid-left-zh-msedge-r1.json (harness)
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni'hao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-heading-end-boldclick-zh-chrome-r1.json (fail)
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni'hao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-heading-end-boldclick-zh-chromium-r1.json (fail)
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abnihao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-heading-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni'hao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-heading-end-boldclick-zh-msedge-r1.json (fail)
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni'hao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-list-end-boldclick-zh-chrome-r1.json (fail)
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni'hao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-list-end-boldclick-zh-chromium-r1.json (fail)
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "nihao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-list-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni'hao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-list-end-boldclick-zh-msedge-r1.json (fail)
+- fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "你好你好" != expected "你好"
+  - firstDiff: at 2: expected "" actual "你"
+  - 기록: windows-firefox-fsm-list-inj-fmt-zh-firefox-r1.json (fail)
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-list-mid-boldclick-zh-chrome-r1.json (fail)
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-list-mid-boldclick-zh-chromium-r1.json (fail)
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-list-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-list-mid-boldclick-zh-msedge-r1.json (fail)
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "ni" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-list-mid-click-zh-chrome-r1.json (fail)
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "ni" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-list-mid-click-zh-chromium-r1.json (fail)
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- ni好" != expected "- 你好"
+  - 기록: windows-firefox-fsm-list-mid-click-zh-firefox-r1.json (harness)
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "ni" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-list-mid-click-zh-msedge-r1.json (fail)
+- fsm-list-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 你好i" != expected "- 你好"
+  - 기록: windows-chrome-fsm-list-mid-left-zh-chrome-r1.json (harness)
+- fsm-list-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 你好i" != expected "- 你好"
+  - 기록: windows-chromium-fsm-list-mid-left-zh-chromium-r1.json (harness)
+- fsm-list-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 你好i" != expected "- 你好"
+  - 기록: windows-firefox-fsm-list-mid-left-zh-firefox-r1.json (harness)
+- fsm-list-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 你好i" != expected "- 你好"
+  - 기록: windows-msedge-fsm-list-mid-left-zh-msedge-r1.json (harness)
+- fsm-mid-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab你好你好cd" != expected "ab你好cd"
+  - firstDiff: at 4: expected "c" actual "你"
+  - 기록: windows-firefox-fsm-mid-inj-fmt-zh-firefox-r1.json (fail)
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好cd" != expected "ab你好cd"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-mid-mid-boldclick-zh-chrome-r1.json (fail)
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好cd" != expected "ab你好cd"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-mid-mid-boldclick-zh-chromium-r1.json (fail)
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好cd" != expected "ab你好cd"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-mid-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好cd" != expected "ab你好cd"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-mid-mid-boldclick-zh-msedge-r1.json (fail)
+- fsm-mid-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好abnicd" != expected "ab你好cd"
+  - 기록: windows-firefox-fsm-mid-mid-click-zh-firefox-r1.json (harness)
+- fsm-mid-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好icd" != expected "ab你好cd"
+  - 기록: windows-chrome-fsm-mid-mid-left-zh-chrome-r1.json (harness)
+- fsm-mid-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好icd" != expected "ab你好cd"
+  - 기록: windows-chromium-fsm-mid-mid-left-zh-chromium-r1.json (harness)
+- fsm-mid-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好icd" != expected "ab你好cd"
+  - 기록: windows-firefox-fsm-mid-mid-left-zh-firefox-r1.json (harness)
+- fsm-mid-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好icd" != expected "ab你好cd"
+  - 기록: windows-msedge-fsm-mid-mid-left-zh-msedge-r1.json (harness)
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni'hao " != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-newpara-end-boldclick-zh-chrome-r1.json (fail)
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni'hao " != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-newpara-end-boldclick-zh-chromium-r1.json (fail)
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nnihao " != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-newpara-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni'hao " != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-newpara-end-boldclick-zh-msedge-r1.json (fail)
+- fsm-newpara-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\n你好你好" != expected "ab\n你好"
+  - firstDiff: at 5: expected "" actual "你"
+  - 기록: windows-firefox-fsm-newpara-inj-fmt-zh-firefox-r1.json (fail)
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni好" != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-chrome-fsm-newpara-mid-boldclick-zh-chrome-r1.json (fail)
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni好" != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-chromium-fsm-newpara-mid-boldclick-zh-chromium-r1.json (fail)
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni好" != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-newpara-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni好" != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-msedge-fsm-newpara-mid-boldclick-zh-msedge-r1.json (fail)
+- fsm-newpara-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好ab\nni" != expected "ab\n你好"
+  - 기록: windows-firefox-fsm-newpara-mid-click-zh-firefox-r1.json (harness)
+- fsm-newpara-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n你好i" != expected "ab\n你好"
+  - 기록: windows-chrome-fsm-newpara-mid-left-zh-chrome-r1.json (harness)
+- fsm-newpara-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n你好i" != expected "ab\n你好"
+  - 기록: windows-chromium-fsm-newpara-mid-left-zh-chromium-r1.json (harness)
+- fsm-newpara-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n你好i" != expected "ab\n你好"
+  - 기록: windows-firefox-fsm-newpara-mid-left-zh-firefox-r1.json (harness)
+- fsm-newpara-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n你好i" != expected "ab\n你好"
+  - 기록: windows-msedge-fsm-newpara-mid-left-zh-msedge-r1.json (harness)
+
+## 차이 (진단용, 판정에 쓰지 않음)
+
+### 3층 control과 Lexical
+
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 2: "你" vs "n"
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 2: "你" vs "n"
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 2: "你" vs "n"
+- fsm-after-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 4: "" vs "你"
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 2: "你" vs "n"
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 2: "你" vs "n"
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 2: "你" vs "n"
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 2: "你" vs "n"
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 2: "你" vs "n"
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 2: "你" vs "n"
+- fsm-code-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "`" vs "a"
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "你" vs "n"
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "你" vs "n"
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "你" vs "n"
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "你" vs "n"
+- fsm-empty-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "" vs "你"
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "你" vs "n"
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-linebreak-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 2: "你" vs "\n"
+- fsm-linebreak-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 2: "你" vs "\n"
+- fsm-linebreak-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "\n"
+- fsm-linebreak-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 2: "你" vs "\n"
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "n"
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "n"
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "n"
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "n"
+- fsm-list-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-dirty|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-dirty|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-dirty|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-dirty|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-none|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-none|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-none|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-none|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-bs|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-bs|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-bs|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-bs|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-undo|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-undo|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-undo|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-undo|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-list-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "你"
+- fsm-list-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "你"
+- fsm-list-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "你"
+- fsm-listafter-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "-" vs "a"
+- fsm-mid-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 4: "c" vs "你"
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 2: "你" vs "n"
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 2: "你" vs "n"
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 2: "你" vs "n"
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 5: "" vs "你"
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 3: "你" vs "n"
+- fsm-quote-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: ">" vs "a"
+- fsm-table-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: control!=lexical at 0: "你" vs "\n"
+- fsm-table-plain|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: control!=lexical at 0: "你" vs "\n"
+- fsm-table-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "你" vs "\n"
+- fsm-table-plain|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: control!=lexical at 0: "你" vs "\n"
+
+### 4층 칸 사이
+
+- fsm-after-end-boldclick|zh
+  - fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "abni'hao "
+  - fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "abni'hao "
+  - fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "abnihao "
+  - fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "abni'hao "
+- fsm-after-inj-fmt|zh
+  - fsm-after-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab你好"
+  - fsm-after-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab你好"
+  - fsm-after-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "ab你好你好"
+  - fsm-after-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab你好"
+- fsm-after-mid-click|zh
+  - fsm-after-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab你好"
+  - fsm-after-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab你好"
+  - fsm-after-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "好abni"
+  - fsm-after-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab你好"
+- fsm-boldin-mid-click|zh
+  - fsm-boldin-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab你好"
+  - fsm-boldin-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab你好"
+  - fsm-boldin-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "好abni"
+  - fsm-boldin-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab你好"
+- fsm-empty-end-boldclick|zh
+  - fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ni'hao "
+  - fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ni'hao "
+  - fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "nihao "
+  - fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ni'hao "
+- fsm-empty-inj-fmt|zh
+  - fsm-empty-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "你好"
+  - fsm-empty-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "你好"
+  - fsm-empty-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "你好你好"
+  - fsm-empty-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "你好"
+- fsm-empty-mid-click|zh
+  - fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ni"
+  - fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ni"
+  - fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "ni好"
+  - fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ni"
+- fsm-heading-end-boldclick|zh
+  - fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "abni'hao "
+  - fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "abni'hao "
+  - fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "abnihao "
+  - fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "abni'hao "
+- fsm-list-end-boldclick|zh
+  - fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ni'hao "
+  - fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ni'hao "
+  - fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "nihao "
+  - fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ni'hao "
+- fsm-list-inj-fmt|zh
+  - fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "你好"
+  - fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "你好"
+  - fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "你好你好"
+  - fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "你好"
+- fsm-list-mid-click|zh
+  - fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ni"
+  - fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ni"
+  - fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "ni好"
+  - fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ni"
+- fsm-mid-inj-fmt|zh
+  - fsm-mid-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab你好cd"
+  - fsm-mid-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab你好cd"
+  - fsm-mid-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "ab你好你好cd"
+  - fsm-mid-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab你好cd"
+- fsm-mid-mid-click|zh
+  - fsm-mid-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab你好cd"
+  - fsm-mid-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab你好cd"
+  - fsm-mid-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "好abnicd"
+  - fsm-mid-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab你好cd"
+- fsm-newpara-end-boldclick|zh
+  - fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab\nni'hao "
+  - fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab\nni'hao "
+  - fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "ab\nnihao "
+  - fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab\nni'hao "
+- fsm-newpara-inj-fmt|zh
+  - fsm-newpara-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab\n你好"
+  - fsm-newpara-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab\n你好"
+  - fsm-newpara-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "ab\n你好你好"
+  - fsm-newpara-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab\n你好"
+- fsm-newpara-mid-click|zh
+  - fsm-newpara-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chrome: "ab\n你好"
+  - fsm-newpara-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|chromium: "ab\n你好"
+  - fsm-newpara-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: "好ab\nni"
+  - fsm-newpara-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|msedge: "ab\n你好"
