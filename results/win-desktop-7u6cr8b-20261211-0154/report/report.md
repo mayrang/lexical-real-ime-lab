@@ -1,0 +1,1156 @@
+# Real IME report
+
+실행 632회, 칸 632개. pass 391, fail 69, flaky 0, inconclusive 0, harness 172.
+
+시나리오의 skip(cell)으로 돌리지 않은 칸: 0개 (칸 수에 들지 않음).
+
+## windows
+
+| ime | browser | pass | fail | flaky | inconclusive | harness |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | chrome | 46 | 14 | 0 | 0 | 21 |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | chromium | 46 | 14 | 0 | 0 | 21 |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | firefox | 43 | 16 | 0 | 0 | 22 |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | msedge | 46 | 14 | 0 | 0 | 21 |
+| 00000412+hangul(conv\|=0x1) | chrome | 57 | 2 | 0 | 0 | 18 |
+| 00000412+hangul(conv\|=0x1) | chromium | 57 | 2 | 0 | 0 | 18 |
+| 00000412+hangul(conv\|=0x1) | firefox | 39 | 5 | 0 | 0 | 33 |
+| 00000412+hangul(conv\|=0x1) | msedge | 57 | 2 | 0 | 0 | 18 |
+
+### windows 층별 실패, 칸 수 (흔들림 포함)
+
+| ime | browser | L1 | L2 | L5 |
+| --- | --- | --- | --- | --- |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | chrome | 3 | 14 | 0 |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | chromium | 3 | 14 | 0 |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | firefox | 0 | 16 | 0 |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | msedge | 3 | 14 | 0 |
+| 00000412+hangul(conv\|=0x1) | chrome | 2 | 2 | 0 |
+| 00000412+hangul(conv\|=0x1) | chromium | 2 | 2 | 0 |
+| 00000412+hangul(conv\|=0x1) | firefox | 0 | 5 | 0 |
+| 00000412+hangul(conv\|=0x1) | msedge | 2 | 2 | 0 |
+
+## 통과하지 못한 칸
+
+- fsm-after-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-after-end-boldclick-conv-ja-chrome-r1.json (harness)
+- fsm-after-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-after-end-boldclick-conv-ja-chromium-r1.json (harness)
+- fsm-after-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-after-end-boldclick-conv-ja-firefox-r1.json (harness)
+- fsm-after-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-after-end-boldclick-conv-ja-msedge-r1.json (harness)
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-chrome-fsm-after-end-boldclick-ja-chrome-r1.json (fail)
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-chromium-fsm-after-end-boldclick-ja-chromium-r1.json (fail)
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-firefox-fsm-after-end-boldclick-ja-firefox-r1.json (fail)
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-msedge-fsm-after-end-boldclick-ja-msedge-r1.json (fail)
+- fsm-after-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한글" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほんにほん" != expected "abにほん"
+  - firstDiff: at 5: expected "" actual "に"
+  - 기록: windows-firefox-fsm-after-inj-fmt-ja-firefox-r1.json (fail)
+- fsm-after-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab한한글 " != expected "ab한글 "
+  - firstDiff: at 3: expected "글" actual "한"
+  - 기록: windows-firefox-fsm-after-inj-fmt-ko-firefox-r1.json (fail)
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-after-mid-boldclick-ja-chrome-r1.json (fail)
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-after-mid-boldclick-ja-chromium-r1.json (fail)
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-firefox-fsm-after-mid-boldclick-ja-firefox-r1.json (fail)
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-after-mid-boldclick-ja-msedge-r1.json (fail)
+- fsm-after-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-after-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-chrome-fsm-after-mid-bs-ja-chrome-r1.json (harness)
+- fsm-after-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-chromium-fsm-after-mid-bs-ja-chromium-r1.json (harness)
+- fsm-after-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-bs-ja-firefox-r1.json (harness)
+- fsm-after-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-msedge-fsm-after-mid-bs-ja-msedge-r1.json (harness)
+- fsm-after-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-chrome-fsm-after-mid-bs-ko-chrome-r1.json (harness)
+- fsm-after-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-chromium-fsm-after-mid-bs-ko-chromium-r1.json (harness)
+- fsm-after-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-bs-ko-firefox-r1.json (harness)
+- fsm-after-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-msedge-fsm-after-mid-bs-ko-msedge-r1.json (harness)
+- fsm-after-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おんabにh" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-click-ja-firefox-r1.json (harness)
+- fsm-after-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-click-ko-firefox-r1.json (harness)
+- fsm-after-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-after-mid-left-ja-chrome-r1.json (harness)
+- fsm-after-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-after-mid-left-ja-chromium-r1.json (harness)
+- fsm-after-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-after-mid-left-ja-firefox-r1.json (harness)
+- fsm-after-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-after-mid-left-ja-msedge-r1.json (harness)
+- fsm-after-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-chrome-fsm-after-mid-left-ko-chrome-r1.json (harness)
+- fsm-after-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-chromium-fsm-after-mid-left-ko-chromium-r1.json (harness)
+- fsm-after-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-left-ko-firefox-r1.json (harness)
+- fsm-after-mid-left|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-msedge-fsm-after-mid-left-ko-msedge-r1.json (harness)
+- fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "abにほん"
+  - 기록: windows-chrome-fsm-after-mid-undo-ja-chrome-r1.json (harness)
+- fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "abにほん"
+  - 기록: windows-chromium-fsm-after-mid-undo-ja-chromium-r1.json (harness)
+- fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "abにほん"
+  - 기록: windows-msedge-fsm-after-mid-undo-ja-msedge-r1.json (harness)
+- fsm-after-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "ab한글 "
+  - 기록: windows-chrome-fsm-after-mid-undo-ko-chrome-r1.json (harness)
+- fsm-after-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "ab한글 "
+  - 기록: windows-chromium-fsm-after-mid-undo-ko-chromium-r1.json (harness)
+- fsm-after-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-undo-ko-firefox-r1.json (harness)
+- fsm-after-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "ab한글 "
+  - 기록: windows-msedge-fsm-after-mid-undo-ko-msedge-r1.json (harness)
+- fsm-after-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-after-plain-conv-ja-chrome-r1.json (harness)
+- fsm-after-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-after-plain-conv-ja-chromium-r1.json (harness)
+- fsm-after-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-after-plain-conv-ja-firefox-r1.json (harness)
+- fsm-after-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほん" != expected "ab日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-after-plain-conv-ja-msedge-r1.json (harness)
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-boldin-mid-boldclick-ja-chrome-r1.json (fail)
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-boldin-mid-boldclick-ja-chromium-r1.json (fail)
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-firefox-fsm-boldin-mid-boldclick-ja-firefox-r1.json (fail)
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおん" != expected "abにほん"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-boldin-mid-boldclick-ja-msedge-r1.json (fail)
+- fsm-boldin-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-chrome-fsm-boldin-mid-bs-ja-chrome-r1.json (harness)
+- fsm-boldin-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-chromium-fsm-boldin-mid-bs-ja-chromium-r1.json (harness)
+- fsm-boldin-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-bs-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおん" != expected "abにほん"
+  - 기록: windows-msedge-fsm-boldin-mid-bs-ja-msedge-r1.json (harness)
+- fsm-boldin-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-chrome-fsm-boldin-mid-bs-ko-chrome-r1.json (harness)
+- fsm-boldin-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-chromium-fsm-boldin-mid-bs-ko-chromium-r1.json (harness)
+- fsm-boldin-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-bs-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-msedge-fsm-boldin-mid-bs-ko-msedge-r1.json (harness)
+- fsm-boldin-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おんabにh" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-click-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-click-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-boldin-mid-left-ja-chrome-r1.json (harness)
+- fsm-boldin-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-boldin-mid-left-ja-chromium-r1.json (harness)
+- fsm-boldin-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-boldin-mid-left-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんh" != expected "abにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-boldin-mid-left-ja-msedge-r1.json (harness)
+- fsm-boldin-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-chrome-fsm-boldin-mid-left-ko-chrome-r1.json (harness)
+- fsm-boldin-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-chromium-fsm-boldin-mid-left-ko-chromium-r1.json (harness)
+- fsm-boldin-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-left-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-left|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-msedge-fsm-boldin-mid-left-ko-msedge-r1.json (harness)
+- fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "abにほん"
+  - 기록: windows-chrome-fsm-boldin-mid-undo-ja-chrome-r1.json (harness)
+- fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "abにほん"
+  - 기록: windows-chromium-fsm-boldin-mid-undo-ja-chromium-r1.json (harness)
+- fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "abにほん"
+  - 기록: windows-msedge-fsm-boldin-mid-undo-ja-msedge-r1.json (harness)
+- fsm-boldin-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "ab한글 "
+  - 기록: windows-chrome-fsm-boldin-mid-undo-ko-chrome-r1.json (harness)
+- fsm-boldin-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "ab한글 "
+  - 기록: windows-chromium-fsm-boldin-mid-undo-ko-chromium-r1.json (harness)
+- fsm-boldin-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-undo-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "ab한글 "
+  - 기록: windows-msedge-fsm-boldin-mid-undo-ko-msedge-r1.json (harness)
+- fsm-empty-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-empty-end-boldclick-conv-ja-chrome-r1.json (harness)
+- fsm-empty-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-empty-end-boldclick-conv-ja-chromium-r1.json (harness)
+- fsm-empty-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-empty-end-boldclick-conv-ja-firefox-r1.json (harness)
+- fsm-empty-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-empty-end-boldclick-conv-ja-msedge-r1.json (harness)
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-chrome-fsm-empty-end-boldclick-ja-chrome-r1.json (fail)
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-chromium-fsm-empty-end-boldclick-ja-chromium-r1.json (fail)
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-firefox-fsm-empty-end-boldclick-ja-firefox-r1.json (fail)
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-msedge-fsm-empty-end-boldclick-ja-msedge-r1.json (fail)
+- fsm-empty-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "한글" != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほんにほん" != expected "にほん"
+  - firstDiff: at 3: expected "" actual "に"
+  - 기록: windows-firefox-fsm-empty-inj-fmt-ja-firefox-r1.json (fail)
+- fsm-empty-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "한한글 " != expected "한글 "
+  - firstDiff: at 1: expected "글" actual "한"
+  - 기록: windows-firefox-fsm-empty-inj-fmt-ko-firefox-r1.json (fail)
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-empty-mid-boldclick-ja-chrome-r1.json (fail)
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-empty-mid-boldclick-ja-chromium-r1.json (fail)
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-firefox-fsm-empty-mid-boldclick-ja-firefox-r1.json (fail)
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-empty-mid-boldclick-ja-msedge-r1.json (fail)
+- fsm-empty-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "한" != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-empty-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "におん" != expected "にほん"
+  - 기록: windows-chrome-fsm-empty-mid-bs-ja-chrome-r1.json (harness)
+- fsm-empty-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "におん" != expected "にほん"
+  - 기록: windows-chromium-fsm-empty-mid-bs-ja-chromium-r1.json (harness)
+- fsm-empty-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "におん" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-bs-ja-firefox-r1.json (harness)
+- fsm-empty-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "におん" != expected "にほん"
+  - 기록: windows-msedge-fsm-empty-mid-bs-ja-msedge-r1.json (harness)
+- fsm-empty-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "하글 " != expected "한글 "
+  - 기록: windows-chrome-fsm-empty-mid-bs-ko-chrome-r1.json (harness)
+- fsm-empty-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "하글 " != expected "한글 "
+  - 기록: windows-chromium-fsm-empty-mid-bs-ko-chromium-r1.json (harness)
+- fsm-empty-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "하글 " != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-bs-ko-firefox-r1.json (harness)
+- fsm-empty-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "하글 " != expected "한글 "
+  - 기록: windows-msedge-fsm-empty-mid-bs-ko-msedge-r1.json (harness)
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "にh" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-empty-mid-click-ja-chrome-r1.json (fail)
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "にh" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-empty-mid-click-ja-chromium-r1.json (fail)
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にhおん" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-click-ja-firefox-r1.json (harness)
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "にh" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-empty-mid-click-ja-msedge-r1.json (fail)
+- fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "한" != expected "한글 "
+  - firstDiff: at 1: expected "글" actual ""
+  - 기록: windows-chrome-fsm-empty-mid-click-ko-chrome-r1.json (fail)
+- fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "한" != expected "한글 "
+  - firstDiff: at 1: expected "글" actual ""
+  - 기록: windows-chromium-fsm-empty-mid-click-ko-chromium-r1.json (fail)
+- fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "한" != expected "한글 "
+  - firstDiff: at 1: expected "글" actual ""
+  - 기록: windows-msedge-fsm-empty-mid-click-ko-msedge-r1.json (fail)
+- fsm-empty-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "におんh" != expected "にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-empty-mid-left-ja-chrome-r1.json (harness)
+- fsm-empty-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "におんh" != expected "にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-empty-mid-left-ja-chromium-r1.json (harness)
+- fsm-empty-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "におんh" != expected "にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-empty-mid-left-ja-firefox-r1.json (harness)
+- fsm-empty-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "におんh" != expected "にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-empty-mid-left-ja-msedge-r1.json (harness)
+- fsm-empty-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 한" != expected "한글 "
+  - 기록: windows-chrome-fsm-empty-mid-left-ko-chrome-r1.json (harness)
+- fsm-empty-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 한" != expected "한글 "
+  - 기록: windows-chromium-fsm-empty-mid-left-ko-chromium-r1.json (harness)
+- fsm-empty-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 한" != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-left-ko-firefox-r1.json (harness)
+- fsm-empty-mid-left|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 한" != expected "한글 "
+  - 기록: windows-msedge-fsm-empty-mid-left-ko-msedge-r1.json (harness)
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 composition still open on the Lexical side at the end (the control's ended; compositionKey null); L2 text "" != expected "にほん"
+  - firstDiff: at 0: expected "に" actual ""
+  - 기록: windows-chrome-fsm-empty-mid-undo-ja-chrome-r1.json (fail)
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 composition still open on the Lexical side at the end (the control's ended; compositionKey null); L2 text "" != expected "にほん"
+  - firstDiff: at 0: expected "に" actual ""
+  - 기록: windows-chromium-fsm-empty-mid-undo-ja-chromium-r1.json (fail)
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 composition still open on the Lexical side at the end (the control's ended; compositionKey null); L2 text "" != expected "にほん"
+  - firstDiff: at 0: expected "に" actual ""
+  - 기록: windows-msedge-fsm-empty-mid-undo-ja-msedge-r1.json (fail)
+- fsm-empty-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "한글 "
+  - 기록: windows-chrome-fsm-empty-mid-undo-ko-chrome-r1.json (harness)
+- fsm-empty-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "한글 "
+  - 기록: windows-chromium-fsm-empty-mid-undo-ko-chromium-r1.json (harness)
+- fsm-empty-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-undo-ko-firefox-r1.json (harness)
+- fsm-empty-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "한글 "
+  - 기록: windows-msedge-fsm-empty-mid-undo-ko-msedge-r1.json (harness)
+- fsm-empty-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-empty-plain-conv-ja-chrome-r1.json (harness)
+- fsm-empty-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-empty-plain-conv-ja-chromium-r1.json (harness)
+- fsm-empty-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-empty-plain-conv-ja-firefox-r1.json (harness)
+- fsm-empty-plain-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "日本"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-empty-plain-conv-ja-msedge-r1.json (harness)
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-chrome-fsm-heading-end-boldclick-ja-chrome-r1.json (fail)
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-chromium-fsm-heading-end-boldclick-ja-chromium-r1.json (fail)
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-firefox-fsm-heading-end-boldclick-ja-firefox-r1.json (fail)
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほn\n" != expected "abにほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 4: expected "ん" actual "n"
+  - 기록: windows-msedge-fsm-heading-end-boldclick-ja-msedge-r1.json (fail)
+- fsm-heading-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "# ab한글" != expected "# ab한글 "
+  - 기록: windows-firefox-fsm-heading-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-chrome-fsm-list-end-boldclick-ja-chrome-r1.json (fail)
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-chromium-fsm-list-end-boldclick-ja-chromium-r1.json (fail)
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-firefox-fsm-list-end-boldclick-ja-firefox-r1.json (fail)
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほn\n" != expected "にほん"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "ん" actual "n"
+  - 기록: windows-msedge-fsm-list-end-boldclick-ja-msedge-r1.json (fail)
+- fsm-list-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 한글" != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほんにほん" != expected "にほん"
+  - firstDiff: at 3: expected "" actual "に"
+  - 기록: windows-firefox-fsm-list-inj-fmt-ja-firefox-r1.json (fail)
+- fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "한한글 " != expected "한글 "
+  - firstDiff: at 1: expected "글" actual "한"
+  - 기록: windows-firefox-fsm-list-inj-fmt-ko-firefox-r1.json (fail)
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-list-mid-boldclick-ja-chrome-r1.json (fail)
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-list-mid-boldclick-ja-chromium-r1.json (fail)
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-firefox-fsm-list-mid-boldclick-ja-firefox-r1.json (fail)
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にhおん" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-list-mid-boldclick-ja-msedge-r1.json (fail)
+- fsm-list-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 한" != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-list-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におん" != expected "- にほん"
+  - 기록: windows-chrome-fsm-list-mid-bs-ja-chrome-r1.json (harness)
+- fsm-list-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におん" != expected "- にほん"
+  - 기록: windows-chromium-fsm-list-mid-bs-ja-chromium-r1.json (harness)
+- fsm-list-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におん" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-bs-ja-firefox-r1.json (harness)
+- fsm-list-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におん" != expected "- にほん"
+  - 기록: windows-msedge-fsm-list-mid-bs-ja-msedge-r1.json (harness)
+- fsm-list-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 하글 " != expected "- 한글 "
+  - 기록: windows-chrome-fsm-list-mid-bs-ko-chrome-r1.json (harness)
+- fsm-list-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 하글 " != expected "- 한글 "
+  - 기록: windows-chromium-fsm-list-mid-bs-ko-chromium-r1.json (harness)
+- fsm-list-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 하글 " != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-bs-ko-firefox-r1.json (harness)
+- fsm-list-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 하글 " != expected "- 한글 "
+  - 기록: windows-msedge-fsm-list-mid-bs-ko-msedge-r1.json (harness)
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "にh" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-list-mid-click-ja-chrome-r1.json (fail)
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "にh" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-list-mid-click-ja-chromium-r1.json (fail)
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にhおん" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-click-ja-firefox-r1.json (harness)
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "にh" != expected "にほん"
+  - firstDiff: at 1: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-list-mid-click-ja-msedge-r1.json (fail)
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "한" != expected "한글 "
+  - firstDiff: at 1: expected "글" actual ""
+  - 기록: windows-chrome-fsm-list-mid-click-ko-chrome-r1.json (fail)
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "한" != expected "한글 "
+  - firstDiff: at 1: expected "글" actual ""
+  - 기록: windows-chromium-fsm-list-mid-click-ko-chromium-r1.json (fail)
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: fail (층 1,2)
+  - 이유: 1 of 1 runs fail [1,2]; L1 caret not in editor; L2 text "한" != expected "한글 "
+  - firstDiff: at 1: expected "글" actual ""
+  - 기록: windows-msedge-fsm-list-mid-click-ko-msedge-r1.json (fail)
+- fsm-list-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におんh" != expected "- にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-list-mid-left-ja-chrome-r1.json (harness)
+- fsm-list-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におんh" != expected "- にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-list-mid-left-ja-chromium-r1.json (harness)
+- fsm-list-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におんh" != expected "- にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-list-mid-left-ja-firefox-r1.json (harness)
+- fsm-list-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におんh" != expected "- にほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-list-mid-left-ja-msedge-r1.json (harness)
+- fsm-list-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 한" != expected "- 한글 "
+  - 기록: windows-chrome-fsm-list-mid-left-ko-chrome-r1.json (harness)
+- fsm-list-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 한" != expected "- 한글 "
+  - 기록: windows-chromium-fsm-list-mid-left-ko-chromium-r1.json (harness)
+- fsm-list-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 한" != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-left-ko-firefox-r1.json (harness)
+- fsm-list-mid-left|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 한" != expected "- 한글 "
+  - 기록: windows-msedge-fsm-list-mid-left-ko-msedge-r1.json (harness)
+- fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "- にほん"
+  - 기록: windows-chrome-fsm-list-mid-undo-ja-chrome-r1.json (harness)
+- fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "- にほん"
+  - 기록: windows-chromium-fsm-list-mid-undo-ja-chromium-r1.json (harness)
+- fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほん" != expected "- にほん"
+  - 기록: windows-msedge-fsm-list-mid-undo-ja-msedge-r1.json (harness)
+- fsm-list-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "- 한글 "
+  - 기록: windows-chrome-fsm-list-mid-undo-ko-chrome-r1.json (harness)
+- fsm-list-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "- 한글 "
+  - 기록: windows-chromium-fsm-list-mid-undo-ko-chromium-r1.json (harness)
+- fsm-list-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 " != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-undo-ko-firefox-r1.json (harness)
+- fsm-list-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "- 한글 "
+  - 기록: windows-msedge-fsm-list-mid-undo-ko-msedge-r1.json (harness)
+- fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほんにほんcd" != expected "abにほんcd"
+  - firstDiff: at 5: expected "c" actual "に"
+  - 기록: windows-firefox-fsm-mid-inj-fmt-ja-firefox-r1.json (fail)
+- fsm-mid-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab한한글 cd" != expected "ab한글 cd"
+  - firstDiff: at 3: expected "글" actual "한"
+  - 기록: windows-firefox-fsm-mid-inj-fmt-ko-firefox-r1.json (fail)
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおんcd" != expected "abにほんcd"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-mid-mid-boldclick-ja-chrome-r1.json (fail)
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおんcd" != expected "abにほんcd"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-mid-mid-boldclick-ja-chromium-r1.json (fail)
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおんcd" != expected "abにほんcd"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-firefox-fsm-mid-mid-boldclick-ja-firefox-r1.json (fail)
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにhおんcd" != expected "abにほんcd"
+  - firstDiff: at 3: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-mid-mid-boldclick-ja-msedge-r1.json (fail)
+- fsm-mid-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-mid-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんcd" != expected "abにほんcd"
+  - 기록: windows-chrome-fsm-mid-mid-bs-ja-chrome-r1.json (harness)
+- fsm-mid-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんcd" != expected "abにほんcd"
+  - 기록: windows-chromium-fsm-mid-mid-bs-ja-chromium-r1.json (harness)
+- fsm-mid-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-bs-ja-firefox-r1.json (harness)
+- fsm-mid-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんcd" != expected "abにほんcd"
+  - 기록: windows-msedge-fsm-mid-mid-bs-ja-msedge-r1.json (harness)
+- fsm-mid-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 cd" != expected "ab한글 cd"
+  - 기록: windows-chrome-fsm-mid-mid-bs-ko-chrome-r1.json (harness)
+- fsm-mid-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 cd" != expected "ab한글 cd"
+  - 기록: windows-chromium-fsm-mid-mid-bs-ko-chromium-r1.json (harness)
+- fsm-mid-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-bs-ko-firefox-r1.json (harness)
+- fsm-mid-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 cd" != expected "ab한글 cd"
+  - 기록: windows-msedge-fsm-mid-mid-bs-ko-msedge-r1.json (harness)
+- fsm-mid-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おんabにhcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-click-ja-firefox-r1.json (harness)
+- fsm-mid-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab한cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-click-ko-firefox-r1.json (harness)
+- fsm-mid-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんhcd" != expected "abにほんcd"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-mid-mid-left-ja-chrome-r1.json (harness)
+- fsm-mid-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんhcd" != expected "abにほんcd"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-mid-mid-left-ja-chromium-r1.json (harness)
+- fsm-mid-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんhcd" != expected "abにほんcd"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-mid-mid-left-ja-firefox-r1.json (harness)
+- fsm-mid-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおんhcd" != expected "abにほんcd"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-mid-mid-left-ja-msedge-r1.json (harness)
+- fsm-mid-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한cd" != expected "ab한글 cd"
+  - 기록: windows-chrome-fsm-mid-mid-left-ko-chrome-r1.json (harness)
+- fsm-mid-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한cd" != expected "ab한글 cd"
+  - 기록: windows-chromium-fsm-mid-mid-left-ko-chromium-r1.json (harness)
+- fsm-mid-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-left-ko-firefox-r1.json (harness)
+- fsm-mid-mid-left|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한cd" != expected "ab한글 cd"
+  - 기록: windows-msedge-fsm-mid-mid-left-ko-msedge-r1.json (harness)
+- fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "abcdにほん" != expected "abにほんcd"
+  - 기록: windows-chrome-fsm-mid-mid-undo-ja-chrome-r1.json (harness)
+- fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "abcdにほん" != expected "abにほんcd"
+  - 기록: windows-chromium-fsm-mid-mid-undo-ja-chromium-r1.json (harness)
+- fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "abcdにほん" != expected "abにほんcd"
+  - 기록: windows-msedge-fsm-mid-mid-undo-ja-msedge-r1.json (harness)
+- fsm-mid-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 d" != expected "ab한글 cd"
+  - 기록: windows-chrome-fsm-mid-mid-undo-ko-chrome-r1.json (harness)
+- fsm-mid-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 d" != expected "ab한글 cd"
+  - 기록: windows-chromium-fsm-mid-mid-undo-ko-chromium-r1.json (harness)
+- fsm-mid-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-undo-ko-firefox-r1.json (harness)
+- fsm-mid-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 d" != expected "ab한글 cd"
+  - 기록: windows-msedge-fsm-mid-mid-undo-ko-msedge-r1.json (harness)
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにほn\n" != expected "ab\nにほん"; L2 paragraphs 3 != expected 2
+  - firstDiff: at 5: expected "ん" actual "n"
+  - 기록: windows-chrome-fsm-newpara-end-boldclick-ja-chrome-r1.json (fail)
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにほn\n" != expected "ab\nにほん"; L2 paragraphs 3 != expected 2
+  - firstDiff: at 5: expected "ん" actual "n"
+  - 기록: windows-chromium-fsm-newpara-end-boldclick-ja-chromium-r1.json (fail)
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにほn\n" != expected "ab\nにほん"; L2 paragraphs 3 != expected 2
+  - firstDiff: at 5: expected "ん" actual "n"
+  - 기록: windows-firefox-fsm-newpara-end-boldclick-ja-firefox-r1.json (fail)
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにほn\n" != expected "ab\nにほん"; L2 paragraphs 3 != expected 2
+  - firstDiff: at 5: expected "ん" actual "n"
+  - 기록: windows-msedge-fsm-newpara-end-boldclick-ja-msedge-r1.json (fail)
+- fsm-newpara-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n한글" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにほんにほん" != expected "ab\nにほん"
+  - firstDiff: at 6: expected "" actual "に"
+  - 기록: windows-firefox-fsm-newpara-inj-fmt-ja-firefox-r1.json (fail)
+- fsm-newpara-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\n한한글 " != expected "ab\n한글 "
+  - firstDiff: at 4: expected "글" actual "한"
+  - 기록: windows-firefox-fsm-newpara-inj-fmt-ko-firefox-r1.json (fail)
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにhおん" != expected "ab\nにほん"
+  - firstDiff: at 4: expected "ほ" actual "h"
+  - 기록: windows-chrome-fsm-newpara-mid-boldclick-ja-chrome-r1.json (fail)
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにhおん" != expected "ab\nにほん"
+  - firstDiff: at 4: expected "ほ" actual "h"
+  - 기록: windows-chromium-fsm-newpara-mid-boldclick-ja-chromium-r1.json (fail)
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにhおん" != expected "ab\nにほん"
+  - firstDiff: at 4: expected "ほ" actual "h"
+  - 기록: windows-firefox-fsm-newpara-mid-boldclick-ja-firefox-r1.json (fail)
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nにhおん" != expected "ab\nにほん"
+  - firstDiff: at 4: expected "ほ" actual "h"
+  - 기록: windows-msedge-fsm-newpara-mid-boldclick-ja-msedge-r1.json (fail)
+- fsm-newpara-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n한" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおん" != expected "ab\nにほん"
+  - 기록: windows-chrome-fsm-newpara-mid-bs-ja-chrome-r1.json (harness)
+- fsm-newpara-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおん" != expected "ab\nにほん"
+  - 기록: windows-chromium-fsm-newpara-mid-bs-ja-chromium-r1.json (harness)
+- fsm-newpara-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおん" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-bs-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおん" != expected "ab\nにほん"
+  - 기록: windows-msedge-fsm-newpara-mid-bs-ja-msedge-r1.json (harness)
+- fsm-newpara-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n하글 " != expected "ab\n한글 "
+  - 기록: windows-chrome-fsm-newpara-mid-bs-ko-chrome-r1.json (harness)
+- fsm-newpara-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n하글 " != expected "ab\n한글 "
+  - 기록: windows-chromium-fsm-newpara-mid-bs-ko-chromium-r1.json (harness)
+- fsm-newpara-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n하글 " != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-bs-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n하글 " != expected "ab\n한글 "
+  - 기록: windows-msedge-fsm-newpara-mid-bs-ko-msedge-r1.json (harness)
+- fsm-newpara-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おんab\nにh" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-click-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab\n한" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-click-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおんh" != expected "ab\nにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chrome-fsm-newpara-mid-left-ja-chrome-r1.json (harness)
+- fsm-newpara-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおんh" != expected "ab\nにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-chromium-fsm-newpara-mid-left-ja-chromium-r1.json (harness)
+- fsm-newpara-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおんh" != expected "ab\nにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-firefox-fsm-newpara-mid-left-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおんh" != expected "ab\nにほん"; H4 control composition still open at the end (no compositionend after the last compositionstart)
+  - 기록: windows-msedge-fsm-newpara-mid-left-ja-msedge-r1.json (harness)
+- fsm-newpara-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 한" != expected "ab\n한글 "
+  - 기록: windows-chrome-fsm-newpara-mid-left-ko-chrome-r1.json (harness)
+- fsm-newpara-mid-left|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 한" != expected "ab\n한글 "
+  - 기록: windows-chromium-fsm-newpara-mid-left-ko-chromium-r1.json (harness)
+- fsm-newpara-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 한" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-left-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-left|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 한" != expected "ab\n한글 "
+  - 기록: windows-msedge-fsm-newpara-mid-left-ko-msedge-r1.json (harness)
+- fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほんn" != expected "ab\nにほん"
+  - 기록: windows-chrome-fsm-newpara-mid-undo-ja-chrome-r1.json (harness)
+- fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほんn" != expected "ab\nにほん"
+  - 기록: windows-chromium-fsm-newpara-mid-undo-ja-chromium-r1.json (harness)
+- fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほんn" != expected "ab\nにほん"
+  - 기록: windows-msedge-fsm-newpara-mid-undo-ja-msedge-r1.json (harness)
+- fsm-newpara-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chrome: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 " != expected "ab\n한글 "
+  - 기록: windows-chrome-fsm-newpara-mid-undo-ko-chrome-r1.json (harness)
+- fsm-newpara-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|chromium: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 " != expected "ab\n한글 "
+  - 기록: windows-chromium-fsm-newpara-mid-undo-ko-chromium-r1.json (harness)
+- fsm-newpara-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 " != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-undo-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|msedge: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 " != expected "ab\n한글 "
+  - 기록: windows-msedge-fsm-newpara-mid-undo-ko-msedge-r1.json (harness)
+
+## 차이 (진단용, 판정에 쓰지 않음)
+
+### 3층 control과 Lexical
+
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 4: "ん" vs "n"
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 4: "ん" vs "n"
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 4: "ん" vs "n"
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 4: "ん" vs "n"
+- fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 5: "" vs "に"
+- fsm-after-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 3: "글" vs "한"
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 3: "ほ" vs "h"
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 3: "ほ" vs "h"
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 3: "ほ" vs "h"
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 3: "ほ" vs "h"
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 3: "ほ" vs "h"
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 3: "ほ" vs "h"
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 3: "ほ" vs "h"
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 3: "ほ" vs "h"
+- fsm-code-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "`" vs "a"
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 2: "ん" vs "n"
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 2: "ん" vs "n"
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 2: "ん" vs "n"
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 2: "ん" vs "n"
+- fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 3: "" vs "に"
+- fsm-empty-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 1: "글" vs "한"
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 1: "ほ" vs "h"
+- fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 1: "글" vs ""
+- fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 1: "글" vs ""
+- fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 1: "글" vs ""
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "に" vs ""
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "に" vs ""
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "に" vs ""
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "#" vs "a"
+- fsm-linebreak-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 2: "に" vs "\n"
+- fsm-linebreak-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 2: "に" vs "\n"
+- fsm-linebreak-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 2: "に" vs "\n"
+- fsm-linebreak-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 2: "に" vs "\n"
+- fsm-linebreak-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 2: "한" vs "\n"
+- fsm-linebreak-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 2: "한" vs "\n"
+- fsm-linebreak-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 2: "한" vs "\n"
+- fsm-linebreak-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 2: "한" vs "\n"
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-dirty|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-dirty|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-dirty|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-dirty|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-inj-none|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-none|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-none|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-none|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldclick|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldclick|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldclick|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldclick|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "に"
+- fsm-list-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "に"
+- fsm-list-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "に"
+- fsm-list-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "に"
+- fsm-list-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "한"
+- fsm-list-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "한"
+- fsm-list-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "한"
+- fsm-listafter-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "-" vs "a"
+- fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 5: "c" vs "に"
+- fsm-mid-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 3: "글" vs "한"
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 3: "ほ" vs "h"
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 3: "ほ" vs "h"
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 3: "ほ" vs "h"
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 3: "ほ" vs "h"
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 5: "ん" vs "n"
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 5: "ん" vs "n"
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 5: "ん" vs "n"
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 5: "ん" vs "n"
+- fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 6: "" vs "に"
+- fsm-newpara-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 4: "글" vs "한"
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 4: "ほ" vs "h"
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 4: "ほ" vs "h"
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 4: "ほ" vs "h"
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 4: "ほ" vs "h"
+- fsm-quote-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: ">" vs "a"
+- fsm-table-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: control!=lexical at 0: "に" vs "\n"
+- fsm-table-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: control!=lexical at 0: "に" vs "\n"
+- fsm-table-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "に" vs "\n"
+- fsm-table-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: control!=lexical at 0: "に" vs "\n"
+- fsm-table-plain|ko|windows|00000412+hangul(conv|=0x1)|chrome: control!=lexical at 0: "한" vs "\n"
+- fsm-table-plain|ko|windows|00000412+hangul(conv|=0x1)|chromium: control!=lexical at 0: "한" vs "\n"
+- fsm-table-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "한" vs "\n"
+- fsm-table-plain|ko|windows|00000412+hangul(conv|=0x1)|msedge: control!=lexical at 0: "한" vs "\n"
+
+### 4층 칸 사이
+
+- fsm-after-inj-fmt|ja
+  - fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "abにほん"
+  - fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "abにほん"
+  - fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "abにほんにほん"
+  - fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "abにほん"
+- fsm-after-inj-fmt|ko
+  - fsm-after-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab한글 "
+  - fsm-after-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab한글 "
+  - fsm-after-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: "ab한한글 "
+  - fsm-after-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab한글 "
+- fsm-after-mid-click|ja
+  - fsm-after-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "abにほん"
+  - fsm-after-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "abにほん"
+  - fsm-after-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "おんabにh"
+  - fsm-after-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "abにほん"
+- fsm-after-mid-click|ko
+  - fsm-after-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab한글 "
+  - fsm-after-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab한글 "
+  - fsm-after-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: "글 ab한"
+  - fsm-after-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab한글 "
+- fsm-after-mid-undo|ja
+  - fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にほん"
+  - fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にほん"
+  - fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "abにほん"
+  - fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にほん"
+- fsm-boldin-mid-click|ja
+  - fsm-boldin-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "abにほん"
+  - fsm-boldin-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "abにほん"
+  - fsm-boldin-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "おんabにh"
+  - fsm-boldin-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "abにほん"
+- fsm-boldin-mid-click|ko
+  - fsm-boldin-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab한글 "
+  - fsm-boldin-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab한글 "
+  - fsm-boldin-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: "글 ab한"
+  - fsm-boldin-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab한글 "
+- fsm-boldin-mid-undo|ja
+  - fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にほん"
+  - fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にほん"
+  - fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "abにほん"
+  - fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にほん"
+- fsm-empty-inj-fmt|ja
+  - fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にほん"
+  - fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にほん"
+  - fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "にほんにほん"
+  - fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にほん"
+- fsm-empty-inj-fmt|ko
+  - fsm-empty-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chrome: "한글 "
+  - fsm-empty-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chromium: "한글 "
+  - fsm-empty-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: "한한글 "
+  - fsm-empty-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|msedge: "한글 "
+- fsm-empty-mid-click|ja
+  - fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にh"
+  - fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にh"
+  - fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "にhおん"
+  - fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にh"
+- fsm-empty-mid-click|ko
+  - fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: "한"
+  - fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: "한"
+  - fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: "한글 "
+  - fsm-empty-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: "한"
+- fsm-empty-mid-undo|ja
+  - fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: ""
+  - fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: ""
+  - fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "にほん"
+  - fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: ""
+- fsm-list-inj-fmt|ja
+  - fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にほん"
+  - fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にほん"
+  - fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "にほんにほん"
+  - fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にほん"
+- fsm-list-inj-fmt|ko
+  - fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chrome: "한글 "
+  - fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chromium: "한글 "
+  - fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: "한한글 "
+  - fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|msedge: "한글 "
+- fsm-list-mid-click|ja
+  - fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にh"
+  - fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にh"
+  - fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "にhおん"
+  - fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にh"
+- fsm-list-mid-click|ko
+  - fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: "한"
+  - fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: "한"
+  - fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: "한글 "
+  - fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: "한"
+- fsm-list-mid-undo|ja
+  - fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "- にほん"
+  - fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "- にほん"
+  - fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "にほん"
+  - fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "- にほん"
+- fsm-mid-inj-fmt|ja
+  - fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "abにほんcd"
+  - fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "abにほんcd"
+  - fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "abにほんにほんcd"
+  - fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "abにほんcd"
+- fsm-mid-inj-fmt|ko
+  - fsm-mid-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab한글 cd"
+  - fsm-mid-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab한글 cd"
+  - fsm-mid-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: "ab한한글 cd"
+  - fsm-mid-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab한글 cd"
+- fsm-mid-mid-click|ja
+  - fsm-mid-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "abにほんcd"
+  - fsm-mid-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "abにほんcd"
+  - fsm-mid-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "おんabにhcd"
+  - fsm-mid-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "abにほんcd"
+- fsm-mid-mid-click|ko
+  - fsm-mid-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab한글 cd"
+  - fsm-mid-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab한글 cd"
+  - fsm-mid-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: "글 ab한cd"
+  - fsm-mid-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab한글 cd"
+- fsm-mid-mid-undo|ja
+  - fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "にほん"
+  - fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "にほん"
+  - fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "abにほんcd"
+  - fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "にほん"
+- fsm-newpara-inj-fmt|ja
+  - fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "ab\nにほん"
+  - fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "ab\nにほん"
+  - fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "ab\nにほんにほん"
+  - fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "ab\nにほん"
+- fsm-newpara-inj-fmt|ko
+  - fsm-newpara-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab\n한글 "
+  - fsm-newpara-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab\n한글 "
+  - fsm-newpara-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: "ab\n한한글 "
+  - fsm-newpara-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab\n한글 "
+- fsm-newpara-mid-click|ja
+  - fsm-newpara-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "ab\nにほん"
+  - fsm-newpara-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "ab\nにほん"
+  - fsm-newpara-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "おんab\nにh"
+  - fsm-newpara-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "ab\nにほん"
+- fsm-newpara-mid-click|ko
+  - fsm-newpara-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chrome: "ab\n한글 "
+  - fsm-newpara-mid-click|ko|windows|00000412+hangul(conv|=0x1)|chromium: "ab\n한글 "
+  - fsm-newpara-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: "글 ab\n한"
+  - fsm-newpara-mid-click|ko|windows|00000412+hangul(conv|=0x1)|msedge: "ab\n한글 "
+- fsm-newpara-mid-undo|ja
+  - fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chrome: "abにほん"
+  - fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|chromium: "abにほん"
+  - fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: "ab\nにほん"
+  - fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|msedge: "abにほん"
