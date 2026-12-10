@@ -4,6 +4,8 @@
 // PROBE is not a key: the desktop runner takes a mid snapshot there (Record side.mid) and goes on.
 // CLICK:<text> is not a key either: the desktop runner makes a real OS click (adapter.click) on the editor
 // block that holds <text> ([a-z0-9]+), without blurring the editor first, and goes on.
+// ACT:<name> is not a key either (fsm group): the desktop runner calls the scenario's own acts[<name>]
+// ({page, target, sel}) there, a Playwright page action such as a toolbar click, and goes on.
 
 export const WORD = {ko: '한국어', ja: '日本語', zh: '你好'};
 
@@ -24,7 +26,7 @@ const isBase = (t) => /^[a-z0-9]$/.test(t) || NAMED.includes(t);
 export function isToken(t) {
   if (typeof t !== 'string') return false;
   if (isBase(t)) return true;
-  if (/^WAIT:\d+$/.test(t) || t === 'PROBE' || /^CLICK:[a-z0-9]+$/.test(t)) return true;
+  if (/^WAIT:\d+$/.test(t) || t === 'PROBE' || /^CLICK:[a-z0-9]+$/.test(t) || /^ACT:[a-z]+$/.test(t)) return true;
   const m = /^(MOD|SHIFT)\+(.+)$/.exec(t);
   return m !== null && isBase(m[2]);
 }
@@ -32,5 +34,5 @@ export function isToken(t) {
 /** Split a space-separated token string into an array. @param {string} s @returns {string[]} */
 export const toks = (s) => s.split(' ').filter(Boolean);
 
-/** PROBE and CLICK:<text> are the desktop runner's own steps. They never reach an adapter's sendKeys. */
-export const isRunnerToken = (t) => t === 'PROBE' || /^CLICK:/.test(t);
+/** PROBE, CLICK:<text> and ACT:<name> are the desktop runner's own steps. They never reach an adapter's sendKeys. */
+export const isRunnerToken = (t) => t === 'PROBE' || /^CLICK:/.test(t) || /^ACT:/.test(t);

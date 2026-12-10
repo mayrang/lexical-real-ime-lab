@@ -5,6 +5,7 @@
 //   optional: lexical.after.focusInEditor (diagnostic, not judged), compositionEnds (desktop: compositionend times in ms, page clock; read by scenario preconditions)
 // LexicalExtra = {after: {domText, compositionKey, hasZWSP, caretInEditor, blocks, imeNode}, editorStateJSON, domHTML}
 // errors entries start with 'pageerror: ' or 'console: '.
+// optional: <side>.extra, what a scenario's own collect() returned (fsm group: {events, setup, final}; scenarios/fsm.mjs). Not judged.
 
 // Paths that must exist. null is a valid value only where listed in NULLABLE.
 const REQUIRED = [

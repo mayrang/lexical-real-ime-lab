@@ -121,6 +121,27 @@ test('keySteps', () => {
     [{keys: ['a']}, {click: 'abc'}, {keys: ['b']}, {probe: true}, {keys: ['c']}]);
 });
 
+test('keySteps: ACT:<name> is a runner step', () => {
+  assert.deepEqual(keySteps(['a', 'WAIT:300', 'ACT:boldclick', 'b']), [{keys: ['a', 'WAIT:300']}, {act: 'boldclick'}, {keys: ['b']}]);
+});
+
+test('runCell: ACT calls the scenario act between the keys, and collect fills <side>.extra', async () => {
+  const order = [];
+  const a = fakeAdapter();
+  const send = a.sendKeys;
+  a.sendKeys = async (tokens, d) => { order.push(tokens.join('')); await send(tokens, d); };
+  const acts = {mark: async ({target, sel}) => { order.push(`act:${target}:${sel}`); }};
+  const r = await runCell(a, {...sc, keys: () => ['a', 'ACT:mark', 'b'], acts, collect: async ({target}) => ({seen: target})}, cellOpts);
+  assert.deepEqual(order, ['a', 'act:control:#ed', 'b']);
+  assert.equal(r.control.after.text, 'abc ab');
+  assert.deepEqual(r.control.extra, {seen: 'control'});
+  assert.equal(r.harness.setupError, null);
+  assert.deepEqual(validateRecord(r), []);
+  const bad = await runCell(a, {...sc, keys: () => ['a', 'ACT:nope', 'b'], acts}, cellOpts);
+  assert.match(bad.harness.setupError, /control: ACT:nope: no such act/);
+  assert.equal(bad.control.extra, undefined);
+});
+
 test('runCell: CLICK clicks the block that holds the text, with keepFocus, between the keys', async () => {
   const sent = [];
   const clicks = [];

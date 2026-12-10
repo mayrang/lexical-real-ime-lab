@@ -25,9 +25,9 @@ const MENU_SCENARIOS = new Set(['mention-query', 'picker-query']);
 const PROBE_SETTLE_MS = 600;
 
 /**
- * Split keys at the runner's own tokens (see scenarios/vocab.mjs): PROBE and CLICK:<text>.
- * Returns steps in order: {keys} (never empty), {probe: true}, {click: '<text>'}.
- * @param {string[]} keys @returns {({keys: string[]}|{probe: true}|{click: string})[]}
+ * Split keys at the runner's own tokens (see scenarios/vocab.mjs): PROBE, CLICK:<text> and ACT:<name>.
+ * Returns steps in order: {keys} (never empty), {probe: true}, {click: '<text>'}, {act: '<name>'}.
+ * @param {string[]} keys @returns {({keys: string[]}|{probe: true}|{click: string}|{act: string})[]}
  */
 export function keySteps(keys) {
   const out = [];
@@ -38,7 +38,8 @@ export function keySteps(keys) {
   };
   for (const t of keys) {
     const c = /^CLICK:(.+)$/.exec(t);
-    if (t === 'PROBE') { flush(); out.push({probe: true}); } else if (c) { flush(); out.push({click: c[1]}); } else run.push(t);
+    const a = /^ACT:(.+)$/.exec(t);
+    if (t === 'PROBE') { flush(); out.push({probe: true}); } else if (c) { flush(); out.push({click: c[1]}); } else if (a) { flush(); out.push({act: a[1]}); } else run.push(t);
   }
   flush();
   return out;
@@ -184,6 +185,7 @@ async function runTarget(adapter, sc, target, o, cell, keys, env) {
   let before = null;
   let mid = null;
   let after = null;
+  let extra;
   let browser = null;
   let fatal = null;
   try {
@@ -225,6 +227,14 @@ async function runTarget(adapter, sc, target, o, cell, keys, env) {
         } else if (step.probe) {
           await sleep(PROBE_SETTLE_MS);
           mid = await page.evaluate(snapshot, arg);
+        } else if (step.act) {
+          // ACT:<name> (fsm group): the scenario's own page action. A failed one is a harness fault, like a missed click.
+          try {
+            if (typeof sc.acts?.[step.act] !== 'function') throw new Error('no such act');
+            await sc.acts[step.act]({page, target, sel});
+          } catch (e) {
+            if (!setupError) setupError = `${target}: ACT:${step.act}: ${firstLine(e)}`;
+          }
         } else {
           // A missed click is a harness fault: the Record keeps going, and the judge says harness.
           const miss = await clickText(adapter, page, sel, step.click);
@@ -234,12 +244,17 @@ async function runTarget(adapter, sc, target, o, cell, keys, env) {
       await sleep(o.settleMs ?? (MENU_SCENARIOS.has(sc.id) || sc.post === 'menu' ? 1200 : 900));
     }
     after = await page.evaluate(snapshot, arg);
+    // Optional scenario collector (fsm group): extra page data for the Record's <side>.extra. Not judged.
+    if (sc.collect) {
+      try { extra = await sc.collect({page, target, sel}); } catch (e) { extra = {error: firstLine(e)}; }
+    }
   } catch (err) {
     fatal = `${target}: ${firstLine(err)}`;
   } finally {
     try { if (browser) await browser.close(); } catch { /* the browser is already gone */ }
   }
   fillSide(side, before, after, errors, isLexical, mid);
+  if (extra !== undefined) side.extra = extra;
   return {side, setupError, fatal, setupErrors};
 }
 

@@ -13,7 +13,7 @@ import {judge} from '../core/judge.mjs';
 const all = allScenarios();
 const matrix = scenariosFor('matrix');
 const android = scenariosFor('android');
-const GROUPS = ['matrix', 'audit', 'replay', 'android'];
+const GROUPS = ['matrix', 'audit', 'replay', 'android', 'fsm'];
 const LANGS = ['ko', 'ja', 'zh'];
 const CELL = (sc, lang, extra = {}) => ({scen: sc.id, lang, os: 'linux', ime: 'ibus', browser: 'chromium', ...extra});
 
@@ -63,8 +63,8 @@ for (const s of all) {
 
 test('vocab: 토큰 검사', () => {
   for (const t of ['a', 'z', '0', 'SP', 'RET', 'BS', 'ESC', 'TAB', 'LEFT', 'RIGHT', 'UP', 'DOWN',
-    'MOD+b', 'SHIFT+LEFT', 'WAIT:250', 'ASTERISK', 'HASH', 'MINUS', 'PERIOD', 'COMMA', 'BACKTICK', 'CLICK:abc']) assert.ok(isToken(t), t);
-  for (const t of ['space', 'Return', 'A', 'WAIT:', 'MOD+', 'asterisk', '', 'CLICK:', 'CLICK:Abc', 'MOD+CLICK:abc']) assert.equal(isToken(t), false, t);
+    'MOD+b', 'SHIFT+LEFT', 'WAIT:250', 'ASTERISK', 'HASH', 'MINUS', 'PERIOD', 'COMMA', 'BACKTICK', 'CLICK:abc', 'ACT:boldclick']) assert.ok(isToken(t), t);
+  for (const t of ['space', 'Return', 'A', 'WAIT:', 'MOD+', 'asterisk', '', 'CLICK:', 'CLICK:Abc', 'MOD+CLICK:abc', 'ACT:', 'ACT:Bold', 'MOD+ACT:x']) assert.equal(isToken(t), false, t);
 });
 test('android: step 검사', () => {
   for (const st of [['compose', 'ㅎ'], ['compose', ''], ['commit', 'a'], ['finish'], ['delete', 1, 0], ['key', 67],

@@ -2,8 +2,9 @@ import {SCENARIOS as matrix} from './matrix.mjs';
 import {SCENARIOS as android} from './android.mjs';
 import {SCENARIOS as replay} from './replay.mjs';
 import {SCENARIOS as audit} from './audit.mjs';
+import {SCENARIOS as fsm} from './fsm.mjs';
 
-const BY_GROUP = {matrix, audit, android, replay};
+const BY_GROUP = {matrix, audit, android, replay, fsm};
 
 /** The group names that exist. run.mjs refuses any other --group. */
 export const GROUPS = Object.keys(BY_GROUP);
