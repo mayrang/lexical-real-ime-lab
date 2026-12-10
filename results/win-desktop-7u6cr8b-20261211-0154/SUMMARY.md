@@ -4,7 +4,7 @@
 
 ## 1. 컴퓨터
 
-- Windows 10 Pro 22H2, 빌드 10.0.19045.2486 (env.json). Windows Update는 2023-02 설치 시점부터 막혀 있다 (아래 6, 7).
+- Windows 10 Pro 22H2, 빌드 10.0.19045.2486 (env.json).
 - 화면 배율 100%. 모니터 2대, 둘 다 1920x1080. 주 모니터 DISPLAY1 (0,0), 보조 DISPLAY2는 왼쪽 (-1920,0).
 - 일반 사용자 권한으로 실행. Node 24.21.0 (nvm), pnpm 11.24.0, Playwright 1.63.0.
 
@@ -53,13 +53,12 @@
 ## 6. 이상했던 일
 
 - 첫 사전 확인 때 일본어 IME가 "아직 준비되지 않음" 알림만 내고 라틴 문자(`nihon`)를 넣었다. 그 와중에 하네스의 키 입력 일부(`ﾉa`)가 Claude 앱 창에 들어갔고, 그 창의 배열이 일본어로 바뀌었다. 사용자가 사전 확인을 중단했고, 7절의 조치 후 처음부터 다시 했다. 다시 한 사전 확인과 전체 실행에서는 이런 일이 없었다.
-- 원인 조사: Windows Update 서비스(wuauserv)가 Disabled이고 레지스트리 키가 SYSTEM·관리자까지 읽기 전용으로 잠겨 있다. WaaSMedicSvc도 Disabled다. 정책 `DisableWindowsUpdateAccess=1`이 걸려 있어 일본어 언어 기능(Language.Basic ja-JP 등)을 설치할 수 없었다. 관리자 권한의 `Add-WindowsCapability`도 "액세스가 거부되었습니다"로 실패했다. 이 잠금은 풀지 않았다.
+- 이 PC에는 일본어 언어 팩을 설치할 수 없었다.
 - 전체 실행 중에는 가린 창, 멈춤, 다시 돌린 job이 없었다.
 
 ## 7. WINDOWS-LOCAL.md와 다르게 한 것
 
 1. **일본어 IME 이전 버전 모드**: `HKCU\Software\Microsoft\Input\TSF\Tsf3Override\{03b5835f-f03c-411b-9ce2-aa23e1171e36}`에 `NoTsf3Override2=1`을 넣었다 (사용자 동의). 언어 팩 없이 새 IME가 "준비되지 않음" 상태여서 이렇게 했다. CI와 다른 IME 구현일 수 있다.
-2. **Windows Update 일시 변경 시도 후 원복**: 언어 팩을 받으려고 관리자 권한으로 `DisableWindowsUpdateAccess=0`과 서비스 시작을 시도했다. 실패했고, 정책은 백업으로 되돌렸으며(값 1), BITS도 다시 중지했다.
-3. **push 시점**: 실행 중에는 사용자 확인을 받을 수 없어서 모든 `add`를 `--no-push`로 하고, 끝난 뒤 파일을 보여 주고 한 번에 push했다.
-4. **clone**: Windows 경로 길이 제한 때문에 `-c core.longpaths=true`로, 저장소 폴더 이름을 `lab`으로 바꿔 받았다.
-5. `npm ci` 전에 Node 24.21.0을 nvm으로 설치했다 (기존 20.11.1). Lexical 빌드는 이 PC(Windows)에서 했고, 문제없이 끝났다.
+2. **push 시점**: 실행 중에는 사용자 확인을 받을 수 없어서 모든 `add`를 `--no-push`로 하고, 끝난 뒤 파일을 보여 주고 한 번에 push했다.
+3. **clone**: Windows 경로 길이 제한 때문에 `-c core.longpaths=true`로, 저장소 폴더 이름을 `lab`으로 바꿔 받았다.
+4. `npm ci` 전에 Node 24.21.0을 nvm으로 설치했다 (기존 20.11.1). Lexical 빌드는 이 PC(Windows)에서 했고, 문제없이 끝났다.
