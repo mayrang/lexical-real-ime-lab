@@ -123,6 +123,8 @@ test('fsm page side on the control: extra events do not change the compact trace
     const snap = await page.evaluate(snapshot, ['#ed', false]);
     assert.equal(snap.trace, 'k:c bi:insertText(c)');
     assert.equal(snap.nKeydown, 1);
+    // selectionchange is queued as a task: give it time (the test failed 4 of 5 times when this file ran alone).
+    await page.waitForTimeout(100);
     const x = await page.evaluate(pageState, ['#ed', false, {events: true}]);
     assert.equal(x.setup.html, 'ab');
     assert.equal(x.final.html, 'abc');
