@@ -23,6 +23,17 @@
 //                                          undo (MOD+z), left (LEFT), click (Playwright mouse click on other text)
 //   end-boldkey, end-boldclick            W1 W2 <bold> commit
 //   plain-conv, end-boldclick-conv        ja only, commit SP RET
+//   inj-<kind>       W1 <wait 450 ms> <page-context change> W2 commit: the change runs through page.evaluate while
+//                    the composition of W1 is still open. No click, no key, no focus change (a Bold click ends the
+//                    composition in Chrome and Firefox before the command runs; this does not). kind:
+//                      fmt    editor.dispatchCommand(FORMAT_TEXT_COMMAND, 'bold'); the command object is the key of
+//                             editor._commands whose type is 'FORMAT_TEXT_COMMAND' (a development build keeps the type)
+//                      dirty  markDirty() on the node of editor._compositionKey, in a discrete editor.update
+//                      none   nothing (the baseline each inject scene is compared with)
+//                    On the control page (no editor) every kind is a no-op.
+//                    <side>.extra.inject = {kind, composing, lastCompositionEvent, sinceLastCompositionMs, ran, noop,
+//                    compositionKey, handled}: composing is true when the last composition event before the
+//                    injection was compositionstart or compositionupdate (not compositionend, not none).
 // Ids: fsm-<setup>-<variant>.
 //
 // Verdicts are minimal: word() is the nominal word of an undisturbed entry, so layers 1 and 2 mean something for
@@ -200,6 +211,10 @@ const CONV_SETUPS = ['empty', 'after'];
 const act = (name) => `WAIT:300 ACT:${name} WAIT:300`;
 const MID = {boldkey: 'MOD+b', boldclick: act('boldclick'), bs: 'BS', undo: 'MOD+z', left: 'LEFT', click: act('click')};
 const END = {boldkey: 'MOD+b', boldclick: act('boldclick')};
+// Inject scenes: 450 ms after the last key of W1 (as the page-side recorder of the first measurements), then W2.
+const INJ_SETUPS = ['empty', 'after', 'mid', 'newpara', 'list'];
+export const INJ_KINDS = ['fmt', 'none', 'dirty'];
+const inj = (kind) => `WAIT:450 ACT:inj${kind} WAIT:300`;
 
 /** Variant table: [variant id, setups, langs, commit kind, keys(halves, commit)]. */
 const VARIANTS = [
@@ -208,6 +223,8 @@ const VARIANTS = [
   ...Object.entries(END).map(([x, k]) => [`end-${x}`, END_SETUPS, ALL, 'def', (h, commit) => `${h.w1} ${h.w2} ${k} ${commit}`]),
   ['plain-conv', CONV_SETUPS, ['ja'], 'conv', (h, commit) => `${h.w1} ${h.w2} ${commit}`],
   ['end-boldclick-conv', CONV_SETUPS, ['ja'], 'conv', (h, commit) => `${h.w1} ${h.w2} ${END.boldclick} ${commit}`],
+  // Added after the first data collection: new variants go at the end, the ids above stay as they are.
+  ...INJ_KINDS.map((kind) => [`inj-${kind}`, INJ_SETUPS, ALL, 'def', (h, commit) => `${h.w1} ${inj(kind)} ${h.w2} ${commit}`]),
 ];
 
 // ---- page side (each function is self-contained: it runs through page.evaluate)
@@ -292,8 +309,52 @@ export function pageState([sel, isLexical, opts]) {
   }
   state.focusInEditor = root.contains(document.activeElement);
   if (opts?.remember) window.__fsmSetup = state;
-  if (opts?.events) return {events: window.__log ?? [], setup: window.__fsmSetup ?? null, final: state};
+  if (opts?.events) {
+    return {events: window.__log ?? [], setup: window.__fsmSetup ?? null, final: state,
+      ...(window.__fsmInject ? {inject: window.__fsmInject} : {})};
+  }
   return state;
+}
+
+/**
+ * The page-context change of the inj-<kind> variants (see the head of this file). Reads from window.__log whether
+ * the browser is composing, makes the change, and leaves the result in window.__fsmInject and as an `act` marker
+ * in the events. A change that cannot be made gives `error` (the runner turns it into a harness fault).
+ * @param {[string, boolean, string]} arg [editor selector, isLexical, kind: fmt | dirty | none]
+ */
+export function inject([sel, isLexical, kind]) {
+  let last = null;
+  for (const e of window.__log ?? []) if (typeof e.t === 'string' && e.t.startsWith('composition')) last = e;
+  const now = performance.now();
+  const out = {kind, ts: now, lastCompositionEvent: last ? last.t : null, composing: !!last && last.t !== 'compositionend',
+    sinceLastCompositionMs: last && typeof last.ts === 'number' ? Math.round(now - last.ts) : null,
+    ran: false, noop: kind === 'none' || !isLexical};
+  if (!out.noop) {
+    try {
+      const editor = document.querySelector(sel).__lexicalEditor;
+      const key = editor._compositionKey ?? null;
+      out.compositionKey = key;
+      if (kind === 'fmt') {
+        const cmd = [...editor._commands.keys()].find((c) => c && c.type === 'FORMAT_TEXT_COMMAND');
+        if (!cmd) throw new Error('no command with type FORMAT_TEXT_COMMAND in editor._commands (production build?)');
+        out.handled = editor.dispatchCommand(cmd, 'bold');
+        out.ran = true;
+      } else if (kind === 'dirty') {
+        // Without a composition key Lexical has no composing node: nothing to mark (ran stays false).
+        if (key !== null) {
+          editor.update(() => {
+            const n = editor.getEditorState()._nodeMap.get(key);
+            if (n) { n.markDirty(); out.ran = true; }
+          }, {discrete: true});
+        }
+      } else throw new Error(`unknown kind ${kind}`);
+    } catch (e) {
+      out.error = String((e && e.message) || e).split('\n')[0].slice(0, 300);
+    }
+  }
+  window.__fsmInject = out;
+  (window.__log ??= []).push({t: 'act', name: `inj${kind}`, ...out});
+  return out;
 }
 
 /** Where ACT:click clicks: the left edge of the text "ab" when the editor has it, else the blank bottom of the editor. */
@@ -335,6 +396,11 @@ export const ACTS = {
     await c.page.mouse.click(p.x, p.y);
     await mark(c, {name: 'click', phase: 'end'});
   },
+  // inj-<kind>: a change from page context, no click, no key, no focus change (see inject).
+  ...Object.fromEntries(INJ_KINDS.map((kind) => [`inj${kind}`, async (c) => {
+    const r = await c.page.evaluate(inject, [c.sel, c.target === 'lexical', kind]);
+    if (r.error) throw new Error(`inject ${kind}: ${r.error}`);
+  }])),
 };
 
 function makeSetup(s) {
