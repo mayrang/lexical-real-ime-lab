@@ -1,0 +1,1096 @@
+{
+ "cell": {
+  "scen": "fsm-code-plain",
+  "lang": "zh",
+  "os": "windows",
+  "ime": "00000804+zhon(open,conv|=0x1)",
+  "browser": "msedge"
+ },
+ "rep": 1,
+ "env": {
+  "os": "windows",
+  "image": "runner=unknown unknown; Windows 10.0.19045.6456",
+  "ime": "00000804+zhon(open,conv|=0x1)",
+  "imeVersion": "ChsAdvancedDS.dll=10.0.19041.6456 (WinBuild.160101.0800) ChsEM.dll=10.0.19041.6456 (WinBuild.160101.0800) ChsIFEComp.dll=10.0.19041.5794 (WinBuild.160101.0800); Windows 10.0.19045.6456",
+  "browser": "chromium",
+  "channel": "msedge",
+  "browserVersion": "159.0.4402.55",
+  "lexicalCommit": "7f9e67367896a0df4b2674a3cb5106452ec78287",
+  "lexicalBuild": "lexical 7f9e67367 (main 7f9e67367) + uncommitted fix: IME composition at a link edge (branch fix/ime-link-edge-composition), dev build from Mac",
+  "harnessCommit": "7b4f3dbc91a4fee8d5a4ccfbfcd17a7e35b063a9"
+ },
+ "control": {
+  "before": {
+   "text": "``` ab",
+   "selStart": 6,
+   "selEnd": 6
+  },
+  "after": {
+   "text": "``` ab你好",
+   "paragraphs": 1
+  },
+  "trace": "k:Process/229 s: u:n bi:insertCompositionText(n) k:Process/229 u:ni bi:insertCompositionText(ni) k:Process/229 u:ni'h bi:insertCompositionText(ni'h) k:Process/229 u:ni'ha bi:insertCompositionText(ni'ha) k:Process/229 u:ni'hao bi:insertCompositionText(ni'hao) k:Process/229 u:你好 bi:insertCompositionText(你好) e:你好",
+  "nKeydown": 6,
+  "compositionEnds": [
+   6821
+  ],
+  "errors": [],
+  "compositionOpen": false,
+  "extra": {
+   "events": [
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 5845.79999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 5846.19999999553,
+     "data": ""
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 5846.29999999702,
+     "data": "n"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 5846.29999999702,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 5846.69999999553,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 5846.69999999553,
+     "an": "#text:``` abn",
+     "ao": 7,
+     "fn": "#text:``` abn",
+     "fo": 7
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 5873.5999999940395,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 5874.39999999851,
+     "key": "n",
+     "kc": 78,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6038.29999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6041,
+     "data": "ni"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6041,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6041.29999999702,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6041,
+     "an": "#text:``` abni",
+     "ao": 8,
+     "fn": "#text:``` abni",
+     "fo": 8
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6068.29999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6069.19999999553,
+     "key": "i",
+     "kc": 73,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6233.89999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6237.29999999702,
+     "data": "ni'h"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6237.39999999851,
+     "it": "insertCompositionText",
+     "data": "ni'h",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6237.79999999702,
+     "it": "insertCompositionText",
+     "data": "ni'h",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6237.19999999553,
+     "an": "#text:``` abni'h",
+     "ao": 10,
+     "fn": "#text:``` abni'h",
+     "fo": 10
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6263.79999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6265.0999999940395,
+     "key": "h",
+     "kc": 72,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6428.19999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6431.39999999851,
+     "data": "ni'ha"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6431.5,
+     "it": "insertCompositionText",
+     "data": "ni'ha",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6431.69999999553,
+     "it": "insertCompositionText",
+     "data": "ni'ha",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6431.29999999702,
+     "an": "#text:``` abni'ha",
+     "ao": 11,
+     "fn": "#text:``` abni'ha",
+     "fo": 11
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6458.89999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6459.79999999702,
+     "key": "a",
+     "kc": 65,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6623.29999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6626.5999999940395,
+     "data": "ni'hao"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6626.5999999940395,
+     "it": "insertCompositionText",
+     "data": "ni'hao",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6626.89999999851,
+     "it": "insertCompositionText",
+     "data": "ni'hao",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6626.39999999851,
+     "an": "#text:``` abni'hao",
+     "ao": 12,
+     "fn": "#text:``` abni'hao",
+     "fo": 12
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6653.69999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6654.5,
+     "key": "o",
+     "kc": 79,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6818.39999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6819.89999999851,
+     "data": "你好"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6819.89999999851,
+     "it": "insertCompositionText",
+     "data": "你好",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6821,
+     "it": "insertCompositionText",
+     "data": "你好",
+     "comp": true
+    },
+    {
+     "t": "compositionend",
+     "tr": false,
+     "ts": 6821.0999999940395,
+     "data": "你好"
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6819.89999999851,
+     "an": "#text:``` ab你好",
+     "ao": 8,
+     "fn": "#text:``` ab你好",
+     "fo": 8
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6848.69999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6849.5999999940395,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    }
+   ],
+   "setup": {
+    "html": "``` ab",
+    "selection": {
+     "anchor": "#text:``` ab",
+     "anchorOffset": 6,
+     "focus": "#text:``` ab",
+     "focusOffset": 6
+    },
+    "focusInEditor": true
+   },
+   "final": {
+    "html": "``` ab你好",
+    "selection": {
+     "anchor": "#text:``` ab你好",
+     "anchorOffset": 8,
+     "focus": "#text:``` ab你好",
+     "focusOffset": 8
+    },
+    "focusInEditor": true
+   }
+  }
+ },
+ "lexical": {
+  "before": {
+   "text": "ab",
+   "selStart": 2,
+   "selEnd": 2,
+   "blocks": [
+    {
+     "type": "code",
+     "text": "ab",
+     "nodes": [
+      {
+       "key": "5",
+       "type": "code-highlight",
+       "text": "ab",
+       "format": 0
+      }
+     ]
+    }
+   ]
+  },
+  "after": {
+   "text": "ab你好",
+   "paragraphs": 1,
+   "domText": "ab你好",
+   "compositionKey": null,
+   "hasZWSP": false,
+   "caretInEditor": true,
+   "blocks": [
+    {
+     "type": "code",
+     "text": "ab你好",
+     "nodes": [
+      {
+       "key": "5",
+       "type": "code-highlight",
+       "text": "ab你好",
+       "format": 0
+      }
+     ]
+    }
+   ],
+   "imeNode": {
+    "key": "5",
+    "type": "code-highlight",
+    "format": 0,
+    "anc": [
+     "code"
+    ]
+   },
+   "focusInEditor": true,
+   "menuPresent": false,
+   "menuItems": 0
+  },
+  "trace": "k:Process/229 s: u:n bi:insertCompositionText(n) k:Process/229 u:ni bi:insertCompositionText(ni) k:Process/229 u:ni'h bi:insertCompositionText(ni'h) k:Process/229 u:ni'ha bi:insertCompositionText(ni'ha) k:Process/229 u:ni'hao bi:insertCompositionText(ni'hao) k:Process/229 u:你好 bi:insertCompositionText(你好) e:你好",
+  "nKeydown": 6,
+  "compositionEnds": [
+   7676
+  ],
+  "errors": [],
+  "editorStateJSON": "{\"root\":{\"children\":[{\"children\":[{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"ab你好\",\"type\":\"code-highlight\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"code\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+  "domHTML": "<code class=\"PlaygroundEditorTheme__code\" spellcheck=\"false\" dir=\"auto\" data-gutter=\"1\"><span data-lexical-text=\"true\">ab你好</span></code>",
+  "compositionOpen": false,
+  "extra": {
+   "events": [
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6710.39999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 6711,
+     "data": ""
+    },
+    {
+     "t": "lx",
+     "ts": 6712.69999999553,
+     "ck": "5",
+     "tags": [
+      "composition-start"
+     ],
+     "dirty": 3,
+     "text": "ab​",
+     "sel": {
+      "ak": "5",
+      "ao": 2,
+      "at": "text",
+      "fk": "5",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab​",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6715.19999999553,
+     "data": "n"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6715.19999999553,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 6716.60000000149,
+     "ck": "5",
+     "tags": [],
+     "dirty": 3,
+     "text": "abn",
+     "sel": {
+      "ak": "5",
+      "ao": 3,
+      "at": "text",
+      "fk": "5",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "abn",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6715.69999999553,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6712.29999999702,
+     "an": "#text:abn​",
+     "ao": 3,
+     "fn": "#text:abn​",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6738.69999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6739.39999999851,
+     "key": "n",
+     "kc": 78,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6903.19999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6906,
+     "data": "ni"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6906,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 6907.10000000149,
+     "ck": "5",
+     "tags": [],
+     "dirty": 3,
+     "text": "abni",
+     "sel": {
+      "ak": "5",
+      "ao": 4,
+      "at": "text",
+      "fk": "5",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "abni",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6906.5,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6905.89999999851,
+     "an": "#text:abni​",
+     "ao": 4,
+     "fn": "#text:abni​",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6933.39999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6934.10000000149,
+     "key": "i",
+     "kc": 73,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7085.19999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7089.19999999553,
+     "data": "ni'h"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7089.29999999702,
+     "it": "insertCompositionText",
+     "data": "ni'h",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7090.39999999851,
+     "ck": "5",
+     "tags": [],
+     "dirty": 3,
+     "text": "abni'h",
+     "sel": {
+      "ak": "5",
+      "ao": 6,
+      "at": "text",
+      "fk": "5",
+      "fo": 6,
+      "format": 0,
+      "anchorText": "abni'h",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7089.89999999851,
+     "it": "insertCompositionText",
+     "data": "ni'h",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7089.10000000149,
+     "an": "#text:abni'h​",
+     "ao": 6,
+     "fn": "#text:abni'h​",
+     "fo": 6
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7115.69999999553,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7116.79999999702,
+     "key": "h",
+     "kc": 72,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7279.79999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7282.69999999553,
+     "data": "ni'ha"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7282.89999999851,
+     "it": "insertCompositionText",
+     "data": "ni'ha",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7283.60000000149,
+     "ck": "5",
+     "tags": [],
+     "dirty": 3,
+     "text": "abni'ha",
+     "sel": {
+      "ak": "5",
+      "ao": 7,
+      "at": "text",
+      "fk": "5",
+      "fo": 7,
+      "format": 0,
+      "anchorText": "abni'ha",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7283.10000000149,
+     "it": "insertCompositionText",
+     "data": "ni'ha",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7282.69999999553,
+     "an": "#text:abni'ha​",
+     "ao": 7,
+     "fn": "#text:abni'ha​",
+     "fo": 7
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7310.79999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7311.5,
+     "key": "a",
+     "kc": 65,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7475.29999999702,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7478.60000000149,
+     "data": "ni'hao"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7478.79999999702,
+     "it": "insertCompositionText",
+     "data": "ni'hao",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7479.89999999851,
+     "ck": "5",
+     "tags": [],
+     "dirty": 3,
+     "text": "abni'hao",
+     "sel": {
+      "ak": "5",
+      "ao": 8,
+      "at": "text",
+      "fk": "5",
+      "fo": 8,
+      "format": 0,
+      "anchorText": "abni'hao",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7479.29999999702,
+     "it": "insertCompositionText",
+     "data": "ni'hao",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7478.60000000149,
+     "an": "#text:abni'hao​",
+     "ao": 8,
+     "fn": "#text:abni'hao​",
+     "fo": 8
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7506,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7506.69999999553,
+     "key": "o",
+     "kc": 79,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7669.89999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7671.5,
+     "data": "你好"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7671.5,
+     "it": "insertCompositionText",
+     "data": "你好",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7675.89999999851,
+     "it": "insertCompositionText",
+     "data": "你好",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7676.60000000149,
+     "ck": "5",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab你好",
+     "sel": {
+      "ak": "5",
+      "ao": 4,
+      "at": "text",
+      "fk": "5",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "ab你好",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionend",
+     "tr": false,
+     "ts": 7676,
+     "data": "你好"
+    },
+    {
+     "t": "lx",
+     "ts": 7678.39999999851,
+     "ck": null,
+     "tags": [
+      "composition-end"
+     ],
+     "dirty": 3,
+     "text": "ab你好",
+     "sel": {
+      "ak": "5",
+      "ao": 4,
+      "at": "text",
+      "fk": "5",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "ab你好",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7671.39999999851,
+     "an": "#text:ab你好",
+     "ao": 4,
+     "fn": "#text:ab你好",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7699.89999999851,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7700.69999999553,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    }
+   ],
+   "setup": {
+    "root": {
+     "children": [
+      {
+       "children": [
+        {
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "ab",
+         "type": "code-highlight",
+         "version": 1
+        }
+       ],
+       "direction": null,
+       "format": "",
+       "indent": 0,
+       "type": "code",
+       "version": 1
+      }
+     ],
+     "direction": null,
+     "format": "",
+     "indent": 0,
+     "type": "root",
+     "version": 1
+    },
+    "compositionKey": null,
+    "selection": {
+     "anchor": {
+      "key": "5",
+      "type": "text",
+      "offset": 2,
+      "nodeType": "code-highlight",
+      "text": "ab",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "focus": {
+      "key": "5",
+      "type": "text",
+      "offset": 2,
+      "nodeType": "code-highlight",
+      "text": "ab",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "format": 0,
+     "style": "",
+     "collapsed": true
+    },
+    "focusInEditor": true
+   },
+   "final": {
+    "root": {
+     "children": [
+      {
+       "children": [
+        {
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "ab你好",
+         "type": "code-highlight",
+         "version": 1
+        }
+       ],
+       "direction": null,
+       "format": "",
+       "indent": 0,
+       "type": "code",
+       "version": 1
+      }
+     ],
+     "direction": null,
+     "format": "",
+     "indent": 0,
+     "type": "root",
+     "version": 1
+    },
+    "compositionKey": null,
+    "selection": {
+     "anchor": {
+      "key": "5",
+      "type": "text",
+      "offset": 4,
+      "nodeType": "code-highlight",
+      "text": "ab你好",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "focus": {
+      "key": "5",
+      "type": "text",
+      "offset": 4,
+      "nodeType": "code-highlight",
+      "text": "ab你好",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "format": 0,
+     "style": "",
+     "collapsed": true
+    },
+    "focusInEditor": true
+   }
+  }
+ },
+ "harness": {
+  "keysSent": [
+   "n",
+   "i",
+   "h",
+   "a",
+   "o",
+   "SP"
+  ],
+  "setupError": null,
+  "fatal": null,
+  "notes": "control: launch[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none] warmups=1 warm[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none] keys[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none]; lexical: launch[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none] warmups=1 warm[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none] keys[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none]; "
+ }
+}
