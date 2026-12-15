@@ -1,0 +1,1187 @@
+{
+ "cell": {
+  "scen": "fsm-list-mid-click",
+  "lang": "zh",
+  "os": "windows",
+  "ime": "00000804+zhon(open,conv|=0x1)",
+  "browser": "firefox"
+ },
+ "rep": 1,
+ "env": {
+  "os": "windows",
+  "image": "runner=unknown unknown; Windows 10.0.19045.6466",
+  "ime": "00000804+zhon(open,conv|=0x1)",
+  "imeVersion": "ChsAdvancedDS.dll=10.0.19041.6456 (WinBuild.160101.0800) ChsEM.dll=10.0.19041.6456 (WinBuild.160101.0800) ChsIFEComp.dll=10.0.19041.5794 (WinBuild.160101.0800); Windows 10.0.19045.6466",
+  "browser": "firefox",
+  "browserVersion": "155.0",
+  "lexicalCommit": "7f9e67367896a0df4b2674a3cb5106452ec78287",
+  "lexicalBuild": "lexical 7f9e67367 (main) + A1 widening experiment (uncommitted): no COMPOSITION_SUFFIX in Firefox + keep Firefox-replaced text node of the composing TextNode (LexicalMutations). Not for commit. Built 2026-12-16 build-dev.",
+  "harnessCommit": "7b4f3dbc91a4fee8d5a4ccfbfcd17a7e35b063a9"
+ },
+ "control": {
+  "before": {
+   "text": "- ",
+   "selStart": 2,
+   "selEnd": 2
+  },
+  "after": {
+   "text": "- ni好",
+   "paragraphs": 1
+  },
+  "trace": "k:Process/229 s: u:n bi:insertCompositionText(n) k:Process/229 u:ni bi:insertCompositionText(ni) bi:insertCompositionText(ni) e:ni k:Process/229 s: u:h bi:insertCompositionText(h) k:Process/229 u:ha bi:insertCompositionText(ha) k:Process/229 u:hao bi:insertCompositionText(hao) k:Process/229 u:好 bi:insertCompositionText(好) e:好",
+  "nKeydown": 6,
+  "compositionEnds": [
+   6604,
+   7526
+  ],
+  "errors": [],
+  "compositionOpen": false,
+  "extra": {
+   "events": [
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 5933,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 5933,
+     "data": ""
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 5933,
+     "data": "n"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 5949,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 5949,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 5950,
+     "an": "#text:- n",
+     "ao": 3,
+     "fn": "#text:- n",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 5964,
+     "key": "n",
+     "kc": 78,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6119,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6119,
+     "data": "ni"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6130,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6130,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6131,
+     "an": "#text:- ni",
+     "ao": 4,
+     "fn": "#text:- ni",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6151,
+     "key": "i",
+     "kc": 73,
+     "comp": true
+    },
+    {
+     "t": "act",
+     "ts": 6613,
+     "name": "click",
+     "phase": "start",
+     "x": 352,
+     "y": 192,
+     "on": "blank"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6616,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 6604,
+     "data": "ni"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6616,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": false
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6618,
+     "an": "#text:- ni",
+     "ao": 4,
+     "fn": "#text:- ni",
+     "fo": 4
+    },
+    {
+     "t": "mousedown",
+     "tr": true,
+     "ts": 6616,
+     "x": 352,
+     "y": 192
+    },
+    {
+     "t": "mouseup",
+     "tr": true,
+     "ts": 6623,
+     "x": 352,
+     "y": 192
+    },
+    {
+     "t": "act",
+     "ts": 6628,
+     "name": "click",
+     "phase": "end"
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6963,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 6963,
+     "data": ""
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6963,
+     "data": "h"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6981,
+     "it": "insertCompositionText",
+     "data": "h",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6981,
+     "it": "insertCompositionText",
+     "data": "h",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6981,
+     "an": "#text:- nih",
+     "ao": 5,
+     "fn": "#text:- nih",
+     "fo": 5
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6994,
+     "key": "h",
+     "kc": 72,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7152,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7152,
+     "data": "ha"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7156,
+     "it": "insertCompositionText",
+     "data": "ha",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7156,
+     "it": "insertCompositionText",
+     "data": "ha",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7156,
+     "an": "#text:- niha",
+     "ao": 6,
+     "fn": "#text:- niha",
+     "fo": 6
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7183,
+     "key": "a",
+     "kc": 65,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7323,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7323,
+     "data": "hao"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7337,
+     "it": "insertCompositionText",
+     "data": "hao",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7337,
+     "it": "insertCompositionText",
+     "data": "hao",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7338,
+     "an": "#text:- nihao",
+     "ao": 7,
+     "fn": "#text:- nihao",
+     "fo": 7
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7354,
+     "key": "o",
+     "kc": 79,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7526,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7526,
+     "data": "好"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7534,
+     "it": "insertCompositionText",
+     "data": "好",
+     "comp": true
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 7526,
+     "data": "好"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7534,
+     "it": "insertCompositionText",
+     "data": "好",
+     "comp": false
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7535,
+     "an": "#text:- ni好",
+     "ao": 5,
+     "fn": "#text:- ni好",
+     "fo": 5
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7557,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    }
+   ],
+   "setup": {
+    "html": "-&nbsp;",
+    "selection": {
+     "anchor": "#text:- ",
+     "anchorOffset": 2,
+     "focus": "#text:- ",
+     "focusOffset": 2
+    },
+    "focusInEditor": true
+   },
+   "final": {
+    "html": "- ni好",
+    "selection": {
+     "anchor": "#text:- ni好",
+     "anchorOffset": 5,
+     "focus": "#text:- ni好",
+     "focusOffset": 5
+    },
+    "focusInEditor": true
+   }
+  }
+ },
+ "lexical": {
+  "before": {
+   "text": "",
+   "selStart": 0,
+   "selEnd": 0,
+   "blocks": [
+    {
+     "type": "listitem",
+     "text": "",
+     "nodes": [
+      {
+       "key": "3",
+       "type": "listitem",
+       "text": "",
+       "format": 0
+      }
+     ]
+    }
+   ]
+  },
+  "after": {
+   "text": "ni好",
+   "paragraphs": 1,
+   "domText": "ni好",
+   "compositionKey": null,
+   "hasZWSP": false,
+   "caretInEditor": true,
+   "blocks": [
+    {
+     "type": "listitem",
+     "text": "ni好",
+     "nodes": [
+      {
+       "key": "5",
+       "type": "text",
+       "text": "ni好",
+       "format": 0
+      }
+     ]
+    }
+   ],
+   "imeNode": null,
+   "focusInEditor": true,
+   "menuPresent": false,
+   "menuItems": 0
+  },
+  "trace": "k:Process/229 s: u:n bi:insertCompositionText(n) k:Process/229 u:ni bi:insertCompositionText(ni) bi:insertCompositionText(ni) e:ni k:Process/229 s: u:h bi:insertCompositionText(h) k:Process/229 u:ha bi:insertCompositionText(ha) k:Process/229 u:hao bi:insertCompositionText(hao) k:Process/229 u:好 bi:insertCompositionText(好) e:好",
+  "nKeydown": 6,
+  "compositionEnds": [
+   8057,
+   8979
+  ],
+  "errors": [],
+  "editorStateJSON": "{\"root\":{\"children\":[{\"children\":[{\"children\":[{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"ni好\",\"type\":\"text\",\"version\":1}],\"indent\":0,\"value\":1,\"direction\":null,\"format\":\"\",\"type\":\"listitem\",\"version\":1}],\"listType\":\"bullet\",\"start\":1,\"tag\":\"ul\",\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"list\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+  "domHTML": "<ul class=\"PlaygroundEditorTheme__ul\" dir=\"auto\"><li class=\"PlaygroundEditorTheme__listItem\"><span data-lexical-text=\"true\">ni好</span></li></ul>",
+  "compositionOpen": false,
+  "extra": {
+   "events": [
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7354,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 7354,
+     "data": ""
+    },
+    {
+     "t": "lx",
+     "ts": 7376,
+     "ck": "5",
+     "tags": [
+      "composition-start"
+     ],
+     "dirty": 4,
+     "text": " ",
+     "sel": {
+      "ak": "5",
+      "ao": 0,
+      "at": "text",
+      "fk": "5",
+      "fo": 1,
+      "format": 0,
+      "anchorText": " ",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7354,
+     "data": "n"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7381,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7382,
+     "it": "insertCompositionText",
+     "data": "n",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7384,
+     "ck": "5",
+     "tags": [],
+     "dirty": 4,
+     "text": "n",
+     "sel": {
+      "ak": "5",
+      "ao": 1,
+      "at": "text",
+      "fk": "5",
+      "fo": 1,
+      "format": 0,
+      "anchorText": "n",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7392,
+     "an": "#text:n",
+     "ao": 1,
+     "fn": "#text:n",
+     "fo": 1
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7385,
+     "key": "n",
+     "kc": 78,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7557,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7557,
+     "data": "ni"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7564,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7564,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7566,
+     "ck": "5",
+     "tags": [],
+     "dirty": 4,
+     "text": "ni",
+     "sel": {
+      "ak": "5",
+      "ao": 2,
+      "at": "text",
+      "fk": "5",
+      "fo": 2,
+      "format": 0,
+      "anchorText": "ni",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7568,
+     "an": "#text:ni",
+     "ao": 2,
+     "fn": "#text:ni",
+     "fo": 2
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7588,
+     "key": "i",
+     "kc": 73,
+     "comp": true
+    },
+    {
+     "t": "act",
+     "ts": 8062,
+     "name": "click",
+     "phase": "start",
+     "x": 640,
+     "y": 323.26666259765625,
+     "on": "blank"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8067,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": true
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 8057,
+     "data": "ni"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8068,
+     "it": "insertCompositionText",
+     "data": "ni",
+     "comp": false
+    },
+    {
+     "t": "lx",
+     "ts": 8070,
+     "ck": null,
+     "tags": [
+      "composition-end"
+     ],
+     "dirty": 4,
+     "text": "ni",
+     "sel": {
+      "ak": "5",
+      "ao": 2,
+      "at": "text",
+      "fk": "5",
+      "fo": 2,
+      "format": 0,
+      "anchorText": "ni",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8073,
+     "an": "#text:ni",
+     "ao": 2,
+     "fn": "#text:ni",
+     "fo": 2
+    },
+    {
+     "t": "mousedown",
+     "tr": true,
+     "ts": 8066,
+     "x": 640,
+     "y": 323
+    },
+    {
+     "t": "lx",
+     "ts": 8082,
+     "ck": null,
+     "tags": [],
+     "dirty": 0,
+     "text": "ni",
+     "sel": {
+      "ak": "5",
+      "ao": 2,
+      "at": "text",
+      "fk": "5",
+      "fo": 2,
+      "format": 0,
+      "anchorText": "ni",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "mouseup",
+     "tr": true,
+     "ts": 8081,
+     "x": 640,
+     "y": 323
+    },
+    {
+     "t": "act",
+     "ts": 8085,
+     "name": "click",
+     "phase": "end"
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8432,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 8432,
+     "data": ""
+    },
+    {
+     "t": "lx",
+     "ts": 8447,
+     "ck": "5",
+     "tags": [
+      "composition-start"
+     ],
+     "dirty": 4,
+     "text": "ni ",
+     "sel": {
+      "ak": "5",
+      "ao": 2,
+      "at": "text",
+      "fk": "5",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ni ",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8432,
+     "data": "h"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8450,
+     "it": "insertCompositionText",
+     "data": "h",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8451,
+     "it": "insertCompositionText",
+     "data": "h",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8452,
+     "ck": "5",
+     "tags": [],
+     "dirty": 4,
+     "text": "nih",
+     "sel": {
+      "ak": "5",
+      "ao": 3,
+      "at": "text",
+      "fk": "5",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "nih",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8459,
+     "an": "#text:nih",
+     "ao": 3,
+     "fn": "#text:nih",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8462,
+     "key": "h",
+     "kc": 72,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8604,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8604,
+     "data": "ha"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8621,
+     "it": "insertCompositionText",
+     "data": "ha",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8621,
+     "it": "insertCompositionText",
+     "data": "ha",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8623,
+     "ck": "5",
+     "tags": [],
+     "dirty": 4,
+     "text": "niha",
+     "sel": {
+      "ak": "5",
+      "ao": 4,
+      "at": "text",
+      "fk": "5",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "niha",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8625,
+     "an": "#text:niha",
+     "ao": 4,
+     "fn": "#text:niha",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8634,
+     "key": "a",
+     "kc": 65,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8807,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8807,
+     "data": "hao"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8816,
+     "it": "insertCompositionText",
+     "data": "hao",
+     "comp": true
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8816,
+     "it": "insertCompositionText",
+     "data": "hao",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8818,
+     "ck": "5",
+     "tags": [],
+     "dirty": 4,
+     "text": "nihao",
+     "sel": {
+      "ak": "5",
+      "ao": 5,
+      "at": "text",
+      "fk": "5",
+      "fo": 5,
+      "format": 0,
+      "anchorText": "nihao",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8821,
+     "an": "#text:nihao",
+     "ao": 5,
+     "fn": "#text:nihao",
+     "fo": 5
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8838,
+     "key": "o",
+     "kc": 79,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8979,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8979,
+     "data": "好"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8997,
+     "it": "insertCompositionText",
+     "data": "好",
+     "comp": true
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 8979,
+     "data": "好"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8998,
+     "it": "insertCompositionText",
+     "data": "好",
+     "comp": false
+    },
+    {
+     "t": "lx",
+     "ts": 9004,
+     "ck": null,
+     "tags": [
+      "composition-end"
+     ],
+     "dirty": 4,
+     "text": "ni好",
+     "sel": {
+      "ak": "5",
+      "ao": 3,
+      "at": "text",
+      "fk": "5",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ni好",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 9008,
+     "an": "#text:ni好",
+     "ao": 3,
+     "fn": "#text:ni好",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 9010,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    }
+   ],
+   "setup": {
+    "root": {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [],
+         "indent": 0,
+         "value": 1,
+         "direction": null,
+         "format": "",
+         "type": "listitem",
+         "version": 1
+        }
+       ],
+       "listType": "bullet",
+       "start": 1,
+       "tag": "ul",
+       "direction": null,
+       "format": "",
+       "indent": 0,
+       "type": "list",
+       "version": 1
+      }
+     ],
+     "direction": null,
+     "format": "",
+     "indent": 0,
+     "type": "root",
+     "version": 1
+    },
+    "compositionKey": null,
+    "selection": {
+     "anchor": {
+      "key": "3",
+      "type": "element",
+      "offset": 0,
+      "nodeType": "listitem",
+      "text": null,
+      "format": null,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "focus": {
+      "key": "3",
+      "type": "element",
+      "offset": 0,
+      "nodeType": "listitem",
+      "text": null,
+      "format": null,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "format": 0,
+     "style": "",
+     "collapsed": true
+    },
+    "focusInEditor": true
+   },
+   "final": {
+    "root": {
+     "children": [
+      {
+       "children": [
+        {
+         "children": [
+          {
+           "detail": 0,
+           "format": 0,
+           "mode": "normal",
+           "style": "",
+           "text": "ni好",
+           "type": "text",
+           "version": 1
+          }
+         ],
+         "indent": 0,
+         "value": 1,
+         "direction": null,
+         "format": "",
+         "type": "listitem",
+         "version": 1
+        }
+       ],
+       "listType": "bullet",
+       "start": 1,
+       "tag": "ul",
+       "direction": null,
+       "format": "",
+       "indent": 0,
+       "type": "list",
+       "version": 1
+      }
+     ],
+     "direction": null,
+     "format": "",
+     "indent": 0,
+     "type": "root",
+     "version": 1
+    },
+    "compositionKey": null,
+    "selection": {
+     "anchor": {
+      "key": "5",
+      "type": "text",
+      "offset": 3,
+      "nodeType": "text",
+      "text": "ni好",
+      "format": 0,
+      "path": [
+       0,
+       0,
+       0
+      ]
+     },
+     "focus": {
+      "key": "5",
+      "type": "text",
+      "offset": 3,
+      "nodeType": "text",
+      "text": "ni好",
+      "format": 0,
+      "path": [
+       0,
+       0,
+       0
+      ]
+     },
+     "format": 0,
+     "style": "",
+     "collapsed": true
+    },
+    "focusInEditor": true
+   }
+  }
+ },
+ "harness": {
+  "keysSent": [
+   "n",
+   "i",
+   "WAIT:300",
+   "ACT:click",
+   "WAIT:300",
+   "h",
+   "a",
+   "o",
+   "SP"
+  ],
+  "setupError": null,
+  "fatal": null,
+  "notes": "control: launch[zhon open=0>0 conv=0x0>0x0 smode=0x0>0x0 acts=setopen,setconv] warmups=1 warm[zhon open=1>1 conv=0x0>0x1 smode=0x8>0x8 acts=setconv] keys[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none]; lexical: launch[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none] warmups=1 warm[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none] keys[zhon open=1>1 conv=0x401>0x401 smode=0x8>0x8 acts=none]; "
+ }
+}
