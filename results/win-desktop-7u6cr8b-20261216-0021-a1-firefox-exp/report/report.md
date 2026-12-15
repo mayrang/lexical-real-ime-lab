@@ -1,0 +1,501 @@
+# Real IME report
+
+실행 235회, 칸 235개. pass 98, fail 15, flaky 0, inconclusive 0, harness 122.
+
+시나리오의 skip(cell)으로 돌리지 않은 칸: 0개 (칸 수에 들지 않음).
+
+## windows
+
+| ime | browser | pass | fail | flaky | inconclusive | harness |
+| --- | --- | --- | --- | --- | --- | --- |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | firefox | 2 | 2 | 0 | 0 | 77 |
+| 00000412+hangul(conv\|=0x1) | firefox | 43 | 1 | 0 | 0 | 33 |
+| 00000804+zhon(open,conv\|=0x1) | firefox | 53 | 12 | 0 | 0 | 12 |
+
+### windows 층별 실패, 칸 수 (흔들림 포함)
+
+| ime | browser | L1 | L2 | L5 |
+| --- | --- | --- | --- | --- |
+| 00000411+imeon(open,conv\|=0x19,smode0>0x8) | firefox | 0 | 2 | 0 |
+| 00000412+hangul(conv\|=0x1) | firefox | 0 | 1 | 0 |
+| 00000804+zhon(open,conv\|=0x1) | firefox | 0 | 12 | 0 |
+
+## 통과하지 못한 칸
+
+- fsm-after-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abにほｎ　\n" != expected "ab日本"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 2: expected "日" actual "に"
+  - 기록: windows-firefox-fsm-after-end-boldclick-conv-ja-firefox-r1.json (fail)
+- fsm-after-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-end-boldclick-ja-firefox-r1.json (harness)
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abnihao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-after-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-after-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-end-boldkey-ja-firefox-r1.json (harness)
+- fsm-after-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한글" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-after-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-inj-dirty-ja-firefox-r1.json (harness)
+- fsm-after-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-inj-fmt-ja-firefox-r1.json (harness)
+- fsm-after-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-inj-none-ja-firefox-r1.json (harness)
+- fsm-after-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-boldclick-ja-firefox-r1.json (harness)
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-after-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-after-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-boldkey-ja-firefox-r1.json (harness)
+- fsm-after-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-after-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-bs-ja-firefox-r1.json (harness)
+- fsm-after-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-bs-ko-firefox-r1.json (harness)
+- fsm-after-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おｎabにｈ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-click-ja-firefox-r1.json (harness)
+- fsm-after-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-click-ko-firefox-r1.json (harness)
+- fsm-after-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好abni" != expected "ab你好"
+  - 기록: windows-firefox-fsm-after-mid-click-zh-firefox-r1.json (harness)
+- fsm-after-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおｎｈ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-left-ja-firefox-r1.json (harness)
+- fsm-after-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-left-ko-firefox-r1.json (harness)
+- fsm-after-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-firefox-fsm-after-mid-left-zh-firefox-r1.json (harness)
+- fsm-after-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abおｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-mid-undo-ja-firefox-r1.json (harness)
+- fsm-after-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-after-mid-undo-ko-firefox-r1.json (harness)
+- fsm-after-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-after-plain-ja-firefox-r1.json (harness)
+- fsm-boldedge-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abcdにほｎef" != expected "abcdにほんef"
+  - 기록: windows-firefox-fsm-boldedge-plain-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-boldclick-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好" != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-boldin-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-boldin-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-boldkey-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-bs-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-bs-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おｎabにｈ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-click-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-click-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好abni" != expected "ab你好"
+  - 기록: windows-firefox-fsm-boldin-mid-click-zh-firefox-r1.json (harness)
+- fsm-boldin-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおｎｈ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-left-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한" != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-left-ko-firefox-r1.json (harness)
+- fsm-boldin-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好i" != expected "ab你好"
+  - 기록: windows-firefox-fsm-boldin-mid-left-zh-firefox-r1.json (harness)
+- fsm-boldin-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abおｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-mid-undo-ja-firefox-r1.json (harness)
+- fsm-boldin-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 " != expected "ab한글 "
+  - 기록: windows-firefox-fsm-boldin-mid-undo-ko-firefox-r1.json (harness)
+- fsm-boldin-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-boldin-plain-ja-firefox-r1.json (harness)
+- fsm-code-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "``` abにほｎ" != expected "``` abにほん"
+  - 기록: windows-firefox-fsm-code-plain-ja-firefox-r1.json (harness)
+- fsm-empty-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "にほｎ　\n" != expected "日本"; L2 paragraphs 2 != expected 1
+  - firstDiff: at 0: expected "日" actual "に"
+  - 기록: windows-firefox-fsm-empty-end-boldclick-conv-ja-firefox-r1.json (fail)
+- fsm-empty-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-end-boldclick-ja-firefox-r1.json (harness)
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "nihao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-empty-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-empty-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-end-boldkey-ja-firefox-r1.json (harness)
+- fsm-empty-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "한글" != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-empty-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-inj-dirty-ja-firefox-r1.json (harness)
+- fsm-empty-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-inj-fmt-ja-firefox-r1.json (harness)
+- fsm-empty-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-inj-none-ja-firefox-r1.json (harness)
+- fsm-empty-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-boldclick-ja-firefox-r1.json (harness)
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-empty-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-empty-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-boldkey-ja-firefox-r1.json (harness)
+- fsm-empty-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "한" != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-empty-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "におｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-bs-ja-firefox-r1.json (harness)
+- fsm-empty-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "하글 " != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-bs-ko-firefox-r1.json (harness)
+- fsm-empty-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にｈおｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-click-ja-firefox-r1.json (harness)
+- fsm-empty-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ni好" != expected "你好"
+  - 기록: windows-firefox-fsm-empty-mid-click-zh-firefox-r1.json (harness)
+- fsm-empty-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "におｎｈ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-left-ja-firefox-r1.json (harness)
+- fsm-empty-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 한" != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-left-ko-firefox-r1.json (harness)
+- fsm-empty-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "你好i" != expected "你好"
+  - 기록: windows-firefox-fsm-empty-mid-left-zh-firefox-r1.json (harness)
+- fsm-empty-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-mid-undo-ja-firefox-r1.json (harness)
+- fsm-empty-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 " != expected "한글 "
+  - 기록: windows-firefox-fsm-empty-mid-undo-ko-firefox-r1.json (harness)
+- fsm-empty-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ" != expected "にほん"
+  - 기록: windows-firefox-fsm-empty-plain-ja-firefox-r1.json (harness)
+- fsm-heading-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "# abにほｎ" != expected "# abにほん"
+  - 기록: windows-firefox-fsm-heading-end-boldclick-ja-firefox-r1.json (harness)
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abnihao " != expected "ab你好"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-heading-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-heading-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "# abにほｎ" != expected "# abにほん"
+  - 기록: windows-firefox-fsm-heading-end-boldkey-ja-firefox-r1.json (harness)
+- fsm-heading-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "# ab한글" != expected "# ab한글 "
+  - 기록: windows-firefox-fsm-heading-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-heading-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "# abにほｎ" != expected "# abにほん"
+  - 기록: windows-firefox-fsm-heading-plain-ja-firefox-r1.json (harness)
+- fsm-linebreak-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎ" != expected "abにほん"
+  - 기록: windows-firefox-fsm-linebreak-plain-ja-firefox-r1.json (harness)
+- fsm-linebreak-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab하글 \n " != expected "ab\n한글 "
+  - firstDiff: at 2: expected "\n" actual "하"
+  - 기록: windows-firefox-fsm-linebreak-plain-ko-firefox-r1.json (fail)
+- fsm-linebreak-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni\n " != expected "ab\n你好"
+  - firstDiff: at 2: expected "\n" actual "n"
+  - 기록: windows-firefox-fsm-linebreak-plain-zh-firefox-r1.json (fail)
+- fsm-link-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ablinkにほｎ" != expected "ablinkにほん"
+  - 기록: windows-firefox-fsm-link-plain-ja-firefox-r1.json (harness)
+- fsm-list-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-end-boldclick-ja-firefox-r1.json (harness)
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "nihao " != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-list-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-list-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-end-boldkey-ja-firefox-r1.json (harness)
+- fsm-list-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 한글" != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-list-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-inj-dirty-ja-firefox-r1.json (harness)
+- fsm-list-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-inj-fmt-ja-firefox-r1.json (harness)
+- fsm-list-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-inj-none-ja-firefox-r1.json (harness)
+- fsm-list-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-boldclick-ja-firefox-r1.json (harness)
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ni好" != expected "你好"
+  - firstDiff: at 0: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-list-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-list-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-boldkey-ja-firefox-r1.json (harness)
+- fsm-list-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 한" != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-list-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-bs-ja-firefox-r1.json (harness)
+- fsm-list-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 하글 " != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-bs-ko-firefox-r1.json (harness)
+- fsm-list-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にｈおｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-click-ja-firefox-r1.json (harness)
+- fsm-list-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- ni好" != expected "- 你好"
+  - 기록: windows-firefox-fsm-list-mid-click-zh-firefox-r1.json (harness)
+- fsm-list-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- におｎｈ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-left-ja-firefox-r1.json (harness)
+- fsm-list-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 한" != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-left-ko-firefox-r1.json (harness)
+- fsm-list-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 你好i" != expected "- 你好"
+  - 기록: windows-firefox-fsm-list-mid-left-zh-firefox-r1.json (harness)
+- fsm-list-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- おｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-mid-undo-ja-firefox-r1.json (harness)
+- fsm-list-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- 글 " != expected "- 한글 "
+  - 기록: windows-firefox-fsm-list-mid-undo-ko-firefox-r1.json (harness)
+- fsm-list-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- にほｎ" != expected "- にほん"
+  - 기록: windows-firefox-fsm-list-plain-ja-firefox-r1.json (harness)
+- fsm-listafter-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "- abにほｎ" != expected "- abにほん"
+  - 기록: windows-firefox-fsm-listafter-plain-ja-firefox-r1.json (harness)
+- fsm-mid-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-inj-dirty-ja-firefox-r1.json (harness)
+- fsm-mid-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-inj-fmt-ja-firefox-r1.json (harness)
+- fsm-mid-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-inj-none-ja-firefox-r1.json (harness)
+- fsm-mid-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-boldclick-ja-firefox-r1.json (harness)
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "abni好cd" != expected "ab你好cd"
+  - firstDiff: at 2: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-mid-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-mid-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-boldkey-ja-firefox-r1.json (harness)
+- fsm-mid-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab한cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-mid-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-bs-ja-firefox-r1.json (harness)
+- fsm-mid-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab하글 cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-bs-ko-firefox-r1.json (harness)
+- fsm-mid-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おｎabにｈcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-click-ja-firefox-r1.json (harness)
+- fsm-mid-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab한cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-click-ko-firefox-r1.json (harness)
+- fsm-mid-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好abnicd" != expected "ab你好cd"
+  - 기록: windows-firefox-fsm-mid-mid-click-zh-firefox-r1.json (harness)
+- fsm-mid-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにおｎｈcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-left-ja-firefox-r1.json (harness)
+- fsm-mid-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 한cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-left-ko-firefox-r1.json (harness)
+- fsm-mid-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab你好icd" != expected "ab你好cd"
+  - 기록: windows-firefox-fsm-mid-mid-left-zh-firefox-r1.json (harness)
+- fsm-mid-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abおｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-mid-undo-ja-firefox-r1.json (harness)
+- fsm-mid-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab글 cd" != expected "ab한글 cd"
+  - 기록: windows-firefox-fsm-mid-mid-undo-ko-firefox-r1.json (harness)
+- fsm-mid-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "abにほｎcd" != expected "abにほんcd"
+  - 기록: windows-firefox-fsm-mid-plain-ja-firefox-r1.json (harness)
+- fsm-newpara-end-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-end-boldclick-ja-firefox-r1.json (harness)
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nnihao " != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-newpara-end-boldclick-zh-firefox-r1.json (fail)
+- fsm-newpara-end-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-end-boldkey-ja-firefox-r1.json (harness)
+- fsm-newpara-end-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n한글" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-end-boldkey-ko-firefox-r1.json (harness)
+- fsm-newpara-inj-dirty|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-inj-dirty-ja-firefox-r1.json (harness)
+- fsm-newpara-inj-fmt|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-inj-fmt-ja-firefox-r1.json (harness)
+- fsm-newpara-inj-none|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-inj-none-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-boldclick|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-boldclick-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: fail (층 2)
+  - 이유: 1 of 1 runs fail [2]; L2 text "ab\nni好" != expected "ab\n你好"
+  - firstDiff: at 3: expected "你" actual "n"
+  - 기록: windows-firefox-fsm-newpara-mid-boldclick-zh-firefox-r1.json (fail)
+- fsm-newpara-mid-boldkey|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-boldkey-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-boldkey|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n한" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-boldkey-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-bs|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-bs-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-bs|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n하글 " != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-bs-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-click|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "おｎab\nにｈ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-click-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "글 ab\n한" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-click-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-click|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "好ab\nni" != expected "ab\n你好"
+  - 기록: windows-firefox-fsm-newpara-mid-click-zh-firefox-r1.json (harness)
+- fsm-newpara-mid-left|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにおｎｈ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-left-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-left|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 한" != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-left-ko-firefox-r1.json (harness)
+- fsm-newpara-mid-left|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n你好i" != expected "ab\n你好"
+  - 기록: windows-firefox-fsm-newpara-mid-left-zh-firefox-r1.json (harness)
+- fsm-newpara-mid-undo|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nおｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-mid-undo-ja-firefox-r1.json (harness)
+- fsm-newpara-mid-undo|ko|windows|00000412+hangul(conv|=0x1)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\n글 " != expected "ab\n한글 "
+  - 기록: windows-firefox-fsm-newpara-mid-undo-ko-firefox-r1.json (harness)
+- fsm-newpara-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "ab\nにほｎ" != expected "ab\nにほん"
+  - 기록: windows-firefox-fsm-newpara-plain-ja-firefox-r1.json (harness)
+- fsm-quote-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "> abにほｎ" != expected "> abにほん"
+  - 기록: windows-firefox-fsm-quote-plain-ja-firefox-r1.json (harness)
+- fsm-selrep-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "aにほｎd" != expected "aにほんd"
+  - 기록: windows-firefox-fsm-selrep-plain-ja-firefox-r1.json (harness)
+- fsm-start-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎab" != expected "にほんab"
+  - 기록: windows-firefox-fsm-start-plain-ja-firefox-r1.json (harness)
+- fsm-table-plain|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: harness
+  - 이유: 1 of 1 runs harness; H1 control "にほｎ\n\n\n" != expected "にほん\n\n\n"
+  - 기록: windows-firefox-fsm-table-plain-ja-firefox-r1.json (harness)
+
+## 차이 (진단용, 판정에 쓰지 않음)
+
+### 3층 control과 Lexical
+
+- fsm-after-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 2: "日" vs "に"
+- fsm-after-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-after-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-boldin-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-code-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "`" vs "a"
+- fsm-code-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "`" vs "a"
+- fsm-empty-end-boldclick-conv|ja|windows|00000411+imeon(open,conv|=0x19,smode0>0x8)|firefox: control!=lexical at 0: "日" vs "に"
+- fsm-empty-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "你" vs "n"
+- fsm-empty-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "你" vs "n"
+- fsm-heading-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-heading-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "#" vs "a"
+- fsm-linebreak-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 2: "한" vs "하"
+- fsm-linebreak-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-list-end-boldclick|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "n"
+- fsm-list-end-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-dirty|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-dirty|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-fmt|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-fmt|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-inj-none|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-inj-none|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-boldclick|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "n"
+- fsm-list-mid-boldkey|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-bs|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-mid-click|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-mid-undo|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-list-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "한"
+- fsm-list-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "你"
+- fsm-listafter-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "-" vs "a"
+- fsm-listafter-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "-" vs "a"
+- fsm-mid-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 2: "你" vs "n"
+- fsm-newpara-end-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 3: "你" vs "n"
+- fsm-newpara-mid-boldclick|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 3: "你" vs "n"
+- fsm-quote-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: ">" vs "a"
+- fsm-quote-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: ">" vs "a"
+- fsm-table-plain|ko|windows|00000412+hangul(conv|=0x1)|firefox: control!=lexical at 0: "한" vs "\n"
+- fsm-table-plain|zh|windows|00000804+zhon(open,conv|=0x1)|firefox: control!=lexical at 0: "你" vs "\n"
+
+### 4층 칸 사이
+
+없음.
