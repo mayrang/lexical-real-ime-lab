@@ -19,9 +19,29 @@ export function installLogger(sel) {
   for (const n of ['compositionstart', 'compositionupdate', 'compositionend']) {
     ed.addEventListener(n, (e) => L(e, {data: e.data}), true);
   }
-  for (const n of ['beforeinput', 'input']) {
-    ed.addEventListener(n, (e) => L(e, {it: e.inputType, data: e.data, comp: e.isComposing}), true);
-  }
+  // Target ranges of a beforeinput event. They must be read while the event is dispatched (empty afterwards).
+  // One entry for each StaticRange: sc/ec = container (`#text:<first 24 chars>` or the element name),
+  // sp/ep = child indexes from the editor element down to the container ([] = the editor, null = outside it),
+  // so/eo = offsets. null: getTargetRanges is missing or threw. The compact trace of snapshot() does not use it.
+  const desc = (n) => (!n ? null : n.nodeType === 3 ? `#text:${n.data.slice(0, 24)}` : n.nodeName);
+  const path = (n) => {
+    const p = [];
+    for (let c = n; c && c !== ed; c = c.parentNode) {
+      if (!c.parentNode) return null;
+      p.unshift([...c.parentNode.childNodes].indexOf(c));
+    }
+    return n && ed.contains(n) ? p : null;
+  };
+  const ranges = (e) => {
+    try {
+      return [...e.getTargetRanges()].map((r) => ({sc: desc(r.startContainer), sp: path(r.startContainer), so: r.startOffset,
+        ec: desc(r.endContainer), ep: path(r.endContainer), eo: r.endOffset}));
+    } catch {
+      return null;
+    }
+  };
+  ed.addEventListener('beforeinput', (e) => L(e, {it: e.inputType, data: e.data, comp: e.isComposing, rg: ranges(e)}), true);
+  ed.addEventListener('input', (e) => L(e, {it: e.inputType, data: e.data, comp: e.isComposing}), true);
 }
 
 /**

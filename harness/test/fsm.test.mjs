@@ -132,6 +132,10 @@ test('fsm page side on the control: extra events do not change the compact trace
     const types = x.events.map((e) => e.t);
     for (const t of ['keydown', 'beforeinput', 'input', 'keyup', 'selectionchange', 'mousedown', 'mouseup', 'act']) assert.ok(types.includes(t), t);
     assert.equal(types.filter((t) => t === 'keyup').length, 1);
+    // beforeinput carries its target ranges (container, child-index path from the editor, offsets); input does not.
+    const bi = x.events.find((e) => e.t === 'beforeinput');
+    assert.deepEqual(bi.rg, [{sc: '#text:ab', sp: [0], so: 2, ec: '#text:ab', ep: [0], eo: 2}]);
+    assert.equal('rg' in x.events.find((e) => e.t === 'input'), false);
     assert.deepEqual(x.events.filter((e) => e.t === 'act').map((e) => [e.name, e.phase ?? (e.noop ? 'noop' : '')]),
       [['click', 'start'], ['click', 'end'], ['boldclick', 'noop']]);
   } finally {
