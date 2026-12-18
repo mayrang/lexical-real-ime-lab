@@ -1,0 +1,1688 @@
+{
+ "cell": {
+  "scen": "fsm-mid-mid-bs",
+  "lang": "ko",
+  "os": "windows",
+  "ime": "00000412+hangul(conv|=0x1)",
+  "browser": "firefox"
+ },
+ "rep": 1,
+ "env": {
+  "os": "windows",
+  "image": "runner=unknown unknown; Windows 10.0.19045.6466",
+  "ime": "00000412+hangul(conv|=0x1)",
+  "imeVersion": "imkrapi.dll=10.0.19041.5794 (WinBuild.160101.0800) imkrotip.dll=10.0.19041.5794 (WinBuild.160101.0800) imkrtip.dll=10.0.19041.5794 (WinBuild.160101.0800); Windows 10.0.19045.6466",
+  "browser": "firefox",
+  "browserVersion": "155.0",
+  "lexicalCommit": "c588f1b548b14765bd091bb2e86c70f3537afdb8",
+  "lexicalBuild": "lexical c588f1b54 (main c588f1b54) + gate switch tdiff,hold,nosuffix,nostart,gate on (v4: tdiff 151e411f + emptybr 589859e3 + leaves 38006358 + withheld a8db7c59 + focus d697c744 + selfmt; lab log lines write to __zzlog, not __log), plain dev build from Mac 2026-12-18 v4b",
+  "harnessCommit": "9e43063275aca39c943fdddd7cc99325263cfea3"
+ },
+ "control": {
+  "before": {
+   "text": "abcd",
+   "selStart": 2,
+   "selEnd": 2
+  },
+  "after": {
+   "text": "ab하글 cd",
+   "paragraphs": 1
+  },
+  "trace": "k:Process/229 s: u:ㅎ bi:insertCompositionText(ㅎ) k:Process/229 u:하 bi:insertCompositionText(하) k:Process/229 u:한 bi:insertCompositionText(한) k:Process/229 u:하 bi:insertCompositionText(하) k:Process/229 u:학 bi:insertCompositionText(학) k:Process/229 u:하 bi:insertCompositionText(하) e:하 s: u:그 bi:insertCompositionText(그) k:Process/229 u:글 bi:insertCompositionText(글) k:Process/229 bi:insertCompositionText(글) e:글 k:  bi:insertText( )",
+  "nKeydown": 9,
+  "compositionEnds": [
+   7758,
+   8116
+  ],
+  "errors": [],
+  "compositionOpen": false,
+  "extra": {
+   "events": [
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 6819,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 6819,
+     "data": ""
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 6819,
+     "data": "ㅎ"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 6828,
+     "it": "insertCompositionText",
+     "data": "ㅎ",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:abcd",
+       "sp": [
+        0
+       ],
+       "so": 2,
+       "ec": "#text:abcd",
+       "ep": [
+        0
+       ],
+       "eo": 2
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 6828,
+     "it": "insertCompositionText",
+     "data": "ㅎ",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 6829,
+     "an": "#text:abㅎcd",
+     "ao": 3,
+     "fn": "#text:abㅎcd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 6851,
+     "key": "g",
+     "kc": 71,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7022,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7022,
+     "data": "하"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7025,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:abㅎcd",
+       "sp": [
+        0
+       ],
+       "so": 2,
+       "ec": "#text:abㅎcd",
+       "ep": [
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7026,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7026,
+     "an": "#text:ab하cd",
+     "ao": 3,
+     "fn": "#text:ab하cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7054,
+     "key": "k",
+     "kc": 75,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7195,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7195,
+     "data": "한"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7206,
+     "it": "insertCompositionText",
+     "data": "한",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하cd",
+       "sp": [
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab하cd",
+       "ep": [
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7206,
+     "it": "insertCompositionText",
+     "data": "한",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7207,
+     "an": "#text:ab한cd",
+     "ao": 3,
+     "fn": "#text:ab한cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7227,
+     "key": "s",
+     "kc": 83,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7398,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7398,
+     "data": "하"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7402,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab한cd",
+       "sp": [
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab한cd",
+       "ep": [
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7402,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7403,
+     "an": "#text:ab하cd",
+     "ao": 3,
+     "fn": "#text:ab하cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7430,
+     "key": "Backspace",
+     "kc": 8,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7570,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7570,
+     "data": "학"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7583,
+     "it": "insertCompositionText",
+     "data": "학",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하cd",
+       "sp": [
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab하cd",
+       "ep": [
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7583,
+     "it": "insertCompositionText",
+     "data": "학",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7584,
+     "an": "#text:ab학cd",
+     "ao": 3,
+     "fn": "#text:ab학cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7602,
+     "key": "r",
+     "kc": 82,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7758,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7758,
+     "data": "하"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7767,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab학cd",
+       "sp": [
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab학cd",
+       "ep": [
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 7758,
+     "data": "하"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7767,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 7758,
+     "data": ""
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7758,
+     "data": "그"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7767,
+     "it": "insertCompositionText",
+     "data": "그",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하cd",
+       "sp": [
+        0
+       ],
+       "so": 3,
+       "ec": "#text:ab하cd",
+       "ep": [
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7767,
+     "it": "insertCompositionText",
+     "data": "그",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7768,
+     "an": "#text:ab하그cd",
+     "ao": 4,
+     "fn": "#text:ab하그cd",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7788,
+     "key": "m",
+     "kc": 77,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7944,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7944,
+     "data": "글"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7946,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하그cd",
+       "sp": [
+        0
+       ],
+       "so": 3,
+       "ec": "#text:ab하그cd",
+       "ep": [
+        0
+       ],
+       "eo": 4
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7946,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": true
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7947,
+     "an": "#text:ab하글cd",
+     "ao": 4,
+     "fn": "#text:ab하글cd",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7976,
+     "key": "f",
+     "kc": 70,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8116,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8128,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하글cd",
+       "sp": [
+        0
+       ],
+       "so": 3,
+       "ec": "#text:ab하글cd",
+       "ep": [
+        0
+       ],
+       "eo": 4
+      }
+     ]
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 8116,
+     "data": "글"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8128,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": false
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8116,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8128,
+     "it": "insertText",
+     "data": " ",
+     "comp": false,
+     "rg": [
+      {
+       "sc": "#text:ab하글cd",
+       "sp": [
+        0
+       ],
+       "so": 4,
+       "ec": "#text:ab하글cd",
+       "ep": [
+        0
+       ],
+       "eo": 4
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8129,
+     "it": "insertText",
+     "data": " ",
+     "comp": false
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8129,
+     "an": "#text:ab하글 cd",
+     "ao": 5,
+     "fn": "#text:ab하글 cd",
+     "fo": 5
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8148,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    }
+   ],
+   "setup": {
+    "html": "abcd",
+    "selection": {
+     "anchor": "#text:abcd",
+     "anchorOffset": 2,
+     "focus": "#text:abcd",
+     "focusOffset": 2
+    },
+    "focusInEditor": true
+   },
+   "final": {
+    "html": "ab하글 cd",
+    "selection": {
+     "anchor": "#text:ab하글 cd",
+     "anchorOffset": 5,
+     "focus": "#text:ab하글 cd",
+     "focusOffset": 5
+    },
+    "focusInEditor": true
+   }
+  }
+ },
+ "lexical": {
+  "before": {
+   "text": "abcd",
+   "selStart": 2,
+   "selEnd": 2,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "abcd",
+     "nodes": [
+      {
+       "key": "2",
+       "type": "text",
+       "text": "abcd",
+       "format": 0
+      }
+     ]
+    }
+   ]
+  },
+  "after": {
+   "text": "ab하글 cd",
+   "paragraphs": 1,
+   "domText": "ab하글 cd",
+   "compositionKey": null,
+   "hasZWSP": false,
+   "caretInEditor": true,
+   "blocks": [
+    {
+     "type": "paragraph",
+     "text": "ab하글 cd",
+     "nodes": [
+      {
+       "key": "2",
+       "type": "text",
+       "text": "ab하글 cd",
+       "format": 0
+      }
+     ]
+    }
+   ],
+   "imeNode": null,
+   "focusInEditor": true,
+   "menuPresent": false,
+   "menuItems": 0
+  },
+  "trace": "k:Process/229 s: u:ㅎ bi:insertCompositionText(ㅎ) k:Process/229 u:하 bi:insertCompositionText(하) k:Process/229 u:한 bi:insertCompositionText(한) k:Process/229 u:하 bi:insertCompositionText(하) k:Process/229 u:학 bi:insertCompositionText(학) k:Process/229 u:하 bi:insertCompositionText(하) e:하 s: u:그 bi:insertCompositionText(그) k:Process/229 u:글 bi:insertCompositionText(글) k:Process/229 bi:insertCompositionText(글) e:글 k:  bi:insertText( )",
+  "nKeydown": 9,
+  "compositionEnds": [
+   8873,
+   9247
+  ],
+  "errors": [],
+  "editorStateJSON": "{\"root\":{\"children\":[{\"children\":[{\"detail\":0,\"format\":0,\"mode\":\"normal\",\"style\":\"\",\"text\":\"ab하글 cd\",\"type\":\"text\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"textFormat\":0,\"textStyle\":\"\",\"type\":\"paragraph\",\"version\":1}],\"direction\":null,\"format\":\"\",\"indent\":0,\"type\":\"root\",\"version\":1}}",
+  "domHTML": "<p class=\"PlaygroundEditorTheme__paragraph\" dir=\"auto\"><span data-lexical-text=\"true\">ab하글 cd</span></p>",
+  "compositionOpen": false,
+  "extra": {
+   "events": [
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 7934,
+     "key": "Process",
+     "kc": 229,
+     "comp": false
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 7934,
+     "data": ""
+    },
+    {
+     "t": "lx",
+     "ts": 7949,
+     "ck": "2",
+     "tags": [
+      "composition-start"
+     ],
+     "dirty": 3,
+     "text": "abcd",
+     "sel": {
+      "ak": "2",
+      "ao": 2,
+      "at": "text",
+      "fk": "2",
+      "fo": 2,
+      "format": 0,
+      "anchorText": "abcd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 7934,
+     "data": "ㅎ"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 7950,
+     "it": "insertCompositionText",
+     "data": "ㅎ",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:abcd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 2,
+       "ec": "#text:abcd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 2
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 7950,
+     "it": "insertCompositionText",
+     "data": "ㅎ",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 7951,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "abㅎcd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "abㅎcd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 7953,
+     "an": "#text:abㅎcd",
+     "ao": 3,
+     "fn": "#text:abㅎcd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 7965,
+     "key": "g",
+     "kc": 71,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8106,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8106,
+     "data": "하"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8121,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:abㅎcd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 2,
+       "ec": "#text:abㅎcd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8121,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8122,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab하cd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab하cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8124,
+     "an": "#text:ab하cd",
+     "ao": 3,
+     "fn": "#text:ab하cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8138,
+     "key": "k",
+     "kc": 75,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8294,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8294,
+     "data": "한"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8303,
+     "it": "insertCompositionText",
+     "data": "한",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab하cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8303,
+     "it": "insertCompositionText",
+     "data": "한",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8305,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab한cd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab한cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8306,
+     "an": "#text:ab한cd",
+     "ao": 3,
+     "fn": "#text:ab한cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8325,
+     "key": "s",
+     "kc": 83,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8497,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8497,
+     "data": "하"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8498,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab한cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab한cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8498,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8499,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab하cd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab하cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8501,
+     "an": "#text:ab하cd",
+     "ao": 3,
+     "fn": "#text:ab하cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8512,
+     "key": "Backspace",
+     "kc": 8,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8669,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8669,
+     "data": "학"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8678,
+     "it": "insertCompositionText",
+     "data": "학",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab하cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8678,
+     "it": "insertCompositionText",
+     "data": "학",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8679,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab학cd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab학cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8681,
+     "an": "#text:ab학cd",
+     "ao": 3,
+     "fn": "#text:ab학cd",
+     "fo": 3
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8701,
+     "key": "r",
+     "kc": 82,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 8873,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8873,
+     "data": "하"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8873,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab학cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 2,
+       "ec": "#text:ab학cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 8873,
+     "data": "하"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8874,
+     "it": "insertCompositionText",
+     "data": "하",
+     "comp": false
+    },
+    {
+     "t": "lx",
+     "ts": 8880,
+     "ck": null,
+     "tags": [
+      "composition-end"
+     ],
+     "dirty": 3,
+     "text": "ab하cd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab하cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionstart",
+     "tr": true,
+     "ts": 8873,
+     "data": ""
+    },
+    {
+     "t": "lx",
+     "ts": 8882,
+     "ck": "2",
+     "tags": [
+      "composition-start"
+     ],
+     "dirty": 3,
+     "text": "ab하cd",
+     "sel": {
+      "ak": "2",
+      "ao": 3,
+      "at": "text",
+      "fk": "2",
+      "fo": 3,
+      "format": 0,
+      "anchorText": "ab하cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 8873,
+     "data": "그"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 8883,
+     "it": "insertCompositionText",
+     "data": "그",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 3,
+       "ec": "#text:ab하cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 3
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 8883,
+     "it": "insertCompositionText",
+     "data": "그",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 8883,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab하그cd",
+     "sel": {
+      "ak": "2",
+      "ao": 4,
+      "at": "text",
+      "fk": "2",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "ab하그cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 8887,
+     "an": "#text:ab하그cd",
+     "ao": 4,
+     "fn": "#text:ab하그cd",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 8903,
+     "key": "m",
+     "kc": 77,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 9044,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "compositionupdate",
+     "tr": true,
+     "ts": 9044,
+     "data": "글"
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 9057,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하그cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 3,
+       "ec": "#text:ab하그cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 4
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 9057,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": true
+    },
+    {
+     "t": "lx",
+     "ts": 9058,
+     "ck": "2",
+     "tags": [],
+     "dirty": 3,
+     "text": "ab하글cd",
+     "sel": {
+      "ak": "2",
+      "ao": 4,
+      "at": "text",
+      "fk": "2",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "ab하글cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 9060,
+     "an": "#text:ab하글cd",
+     "ao": 4,
+     "fn": "#text:ab하글cd",
+     "fo": 4
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 9074,
+     "key": "f",
+     "kc": 70,
+     "comp": true
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 9247,
+     "key": "Process",
+     "kc": 229,
+     "comp": true
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 9249,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": true,
+     "rg": [
+      {
+       "sc": "#text:ab하글cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 3,
+       "ec": "#text:ab하글cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 4
+      }
+     ]
+    },
+    {
+     "t": "compositionend",
+     "tr": true,
+     "ts": 9247,
+     "data": "글"
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 9249,
+     "it": "insertCompositionText",
+     "data": "글",
+     "comp": false
+    },
+    {
+     "t": "lx",
+     "ts": 9250,
+     "ck": null,
+     "tags": [
+      "composition-end"
+     ],
+     "dirty": 3,
+     "text": "ab하글cd",
+     "sel": {
+      "ak": "2",
+      "ao": 4,
+      "at": "text",
+      "fk": "2",
+      "fo": 4,
+      "format": 0,
+      "anchorText": "ab하글cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "keydown",
+     "tr": true,
+     "ts": 9247,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    },
+    {
+     "t": "beforeinput",
+     "tr": true,
+     "ts": 9253,
+     "it": "insertText",
+     "data": " ",
+     "comp": false,
+     "rg": [
+      {
+       "sc": "#text:ab하글cd",
+       "sp": [
+        0,
+        0,
+        0
+       ],
+       "so": 4,
+       "ec": "#text:ab하글cd",
+       "ep": [
+        0,
+        0,
+        0
+       ],
+       "eo": 4
+      }
+     ]
+    },
+    {
+     "t": "input",
+     "tr": true,
+     "ts": 9253,
+     "it": "insertText",
+     "data": " ",
+     "comp": false
+    },
+    {
+     "t": "lx",
+     "ts": 9256,
+     "ck": null,
+     "tags": [],
+     "dirty": 3,
+     "text": "ab하글 cd",
+     "sel": {
+      "ak": "2",
+      "ao": 5,
+      "at": "text",
+      "fk": "2",
+      "fo": 5,
+      "format": 0,
+      "anchorText": "ab하글 cd",
+      "anchorFormat": 0
+     }
+    },
+    {
+     "t": "selectionchange",
+     "tr": true,
+     "ts": 9260,
+     "an": "#text:ab하글 cd",
+     "ao": 5,
+     "fn": "#text:ab하글 cd",
+     "fo": 5
+    },
+    {
+     "t": "keyup",
+     "tr": true,
+     "ts": 9278,
+     "key": " ",
+     "kc": 32,
+     "comp": false
+    }
+   ],
+   "setup": {
+    "root": {
+     "children": [
+      {
+       "children": [
+        {
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "abcd",
+         "type": "text",
+         "version": 1
+        }
+       ],
+       "direction": null,
+       "format": "",
+       "indent": 0,
+       "textFormat": 0,
+       "textStyle": "",
+       "type": "paragraph",
+       "version": 1
+      }
+     ],
+     "direction": null,
+     "format": "",
+     "indent": 0,
+     "type": "root",
+     "version": 1
+    },
+    "compositionKey": null,
+    "selection": {
+     "anchor": {
+      "key": "2",
+      "type": "text",
+      "offset": 2,
+      "nodeType": "text",
+      "text": "abcd",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "focus": {
+      "key": "2",
+      "type": "text",
+      "offset": 2,
+      "nodeType": "text",
+      "text": "abcd",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "format": 0,
+     "style": "",
+     "collapsed": true
+    },
+    "focusInEditor": true
+   },
+   "final": {
+    "root": {
+     "children": [
+      {
+       "children": [
+        {
+         "detail": 0,
+         "format": 0,
+         "mode": "normal",
+         "style": "",
+         "text": "ab하글 cd",
+         "type": "text",
+         "version": 1
+        }
+       ],
+       "direction": null,
+       "format": "",
+       "indent": 0,
+       "textFormat": 0,
+       "textStyle": "",
+       "type": "paragraph",
+       "version": 1
+      }
+     ],
+     "direction": null,
+     "format": "",
+     "indent": 0,
+     "type": "root",
+     "version": 1
+    },
+    "compositionKey": null,
+    "selection": {
+     "anchor": {
+      "key": "2",
+      "type": "text",
+      "offset": 5,
+      "nodeType": "text",
+      "text": "ab하글 cd",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "focus": {
+      "key": "2",
+      "type": "text",
+      "offset": 5,
+      "nodeType": "text",
+      "text": "ab하글 cd",
+      "format": 0,
+      "path": [
+       0,
+       0
+      ]
+     },
+     "format": 0,
+     "style": "",
+     "collapsed": true
+    },
+    "focusInEditor": true
+   }
+  }
+ },
+ "harness": {
+  "keysSent": [
+   "g",
+   "k",
+   "s",
+   "BS",
+   "r",
+   "m",
+   "f",
+   "SP"
+  ],
+  "setupError": null,
+  "fatal": null,
+  "notes": "control: launch[hangul open=0>0 conv=0x0>0x0 smode=0x0>0x0 acts=vkhangul,setconv] warmups=1 warm[hangul open=0>1 conv=0x0>0x1 smode=0x8>0x8 acts=vkhangul] keys[hangul open=1>1 conv=0x1>0x1 smode=0x8>0x8 acts=none]; lexical: launch[hangul open=0>1 conv=0x0>0x1 smode=0x8>0x8 acts=vkhangul] warmups=1 warm[hangul open=1>1 conv=0x1>0x1 smode=0x8>0x8 acts=none] keys[hangul open=1>1 conv=0x1>0x1 smode=0x8>0x8 acts=none]; "
+ }
+}
