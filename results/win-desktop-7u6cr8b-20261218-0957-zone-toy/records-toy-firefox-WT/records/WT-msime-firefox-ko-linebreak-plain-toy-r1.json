@@ -1,0 +1,669 @@
+{
+ "run": "WT-msime-firefox-ko-linebreak-plain-toy-r1",
+ "bname": "firefox",
+ "lang": "ko",
+ "mode": "toy",
+ "steps": [
+  "g k s",
+  "r m f",
+  "SP"
+ ],
+ "env": {
+  "SETUP": "linebreak",
+  "INJECT": "",
+  "IME": "msime"
+ },
+ "fin": {
+  "mode": "toy",
+  "paras": [
+   "ab한글 "
+  ],
+  "text": "ab\n한글 ",
+  "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글 </span></p>",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0",
+  "leaves": "[\"ab:0|<br>|한글 :0\"]",
+  "stats": {
+   "zoneWrites": 0,
+   "selWrites": 0,
+   "outsideWrites": 0,
+   "calls": [],
+   "idem": 0,
+   "timerClose": 0,
+   "closes": 2
+  },
+  "armed": null,
+  "zoneOpen": false,
+  "canon": true,
+  "domLeaves": "[\"ab:0|<br>|한글 :0\"]"
+ },
+ "errs": [],
+ "log": [
+  {
+   "type": "START",
+   "now": 199,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:155.0) Gecko/20100101 Firefox/155.0",
+   "ctl": false
+  },
+  {
+   "type": "keydown",
+   "now": 2126,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": null,
+   "key": "HangulMode",
+   "keyCode": 21,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "mousedown",
+   "now": 2885,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": null
+  },
+  {
+   "type": "focusin",
+   "now": 2892,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "target": "__warm"
+  },
+  {
+   "type": "keydown",
+   "now": 3393,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "keydown",
+   "now": 3723,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "compositionstart",
+   "now": 3723,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "data": ""
+  },
+  {
+   "type": "compositionupdate",
+   "now": 3723,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "data": "ㅎ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 3723,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ㅎ"
+  },
+  {
+   "type": "input",
+   "now": 3723,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ㅎ"
+  },
+  {
+   "type": "keydown",
+   "now": 3901,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 3901,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "data": "하"
+  },
+  {
+   "type": "beforeinput",
+   "now": 3901,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "하"
+  },
+  {
+   "type": "input",
+   "now": 3901,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "하"
+  },
+  {
+   "type": "keydown",
+   "now": 4094,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 4094,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "하"
+  },
+  {
+   "type": "compositionend",
+   "now": 4095,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "data": "하"
+  },
+  {
+   "type": "input",
+   "now": 4095,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": false,
+   "data": "하"
+  },
+  {
+   "type": "keydown",
+   "now": 4095,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "key": " ",
+   "keyCode": 32,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 4095,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "insertText",
+   "isComposing": false,
+   "data": " "
+  },
+  {
+   "type": "input",
+   "now": 4095,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:2",
+   "inputType": "insertText",
+   "isComposing": false,
+   "data": " "
+  },
+  {
+   "type": "keydown",
+   "now": 4275,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:2",
+   "key": "Backspace",
+   "keyCode": 8,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 4275,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:2",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "input",
+   "now": 4275,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "keydown",
+   "now": 4469,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "key": "Backspace",
+   "keyCode": 8,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 4470,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:1",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "input",
+   "now": 4470,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "keydown",
+   "now": 4651,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "key": "Backspace",
+   "keyCode": 8,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 4652,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:0",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "mousedown",
+   "now": 5296,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "null:6"
+  },
+  {
+   "type": "focusin",
+   "now": 5296,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "0,0,0:1",
+   "target": "ed"
+  },
+  {
+   "type": "SETUP_PLACED",
+   "now": 5752,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>"
+  },
+  {
+   "type": "KEYS_START",
+   "now": 7120
+  },
+  {
+   "type": "keydown",
+   "now": 7153,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "0:2",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "compositionstart",
+   "now": 7153,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "0:2",
+   "data": ""
+  },
+  {
+   "type": "ZONE_OPEN",
+   "now": 7154
+  },
+  {
+   "type": "compositionupdate",
+   "now": 7154,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "0:2",
+   "data": "ㅎ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 7154,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><br></p>",
+   "sel": "0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ㅎ"
+  },
+  {
+   "type": "input",
+   "now": 7154,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>ㅎ<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ㅎ"
+  },
+  {
+   "type": "keydown",
+   "now": 7404,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>ㅎ<br></p>",
+   "sel": "0,2:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 7404,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>ㅎ<br></p>",
+   "sel": "0,2:1",
+   "data": "하"
+  },
+  {
+   "type": "beforeinput",
+   "now": 7404,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>ㅎ<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "하"
+  },
+  {
+   "type": "input",
+   "now": 7405,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>하<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "하"
+  },
+  {
+   "type": "keydown",
+   "now": 7660,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>하<br></p>",
+   "sel": "0,2:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 7660,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>하<br></p>",
+   "sel": "0,2:1",
+   "data": "한"
+  },
+  {
+   "type": "beforeinput",
+   "now": 7660,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>하<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "한"
+  },
+  {
+   "type": "input",
+   "now": 7660,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>한<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "한"
+  },
+  {
+   "type": "keydown",
+   "now": 8174,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>한<br></p>",
+   "sel": "0,2:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 8174,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>한<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "한"
+  },
+  {
+   "type": "compositionend",
+   "now": 8174,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>한<br></p>",
+   "sel": "0,2:1",
+   "data": "한"
+  },
+  {
+   "type": "input",
+   "now": 8174,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br>한<br></p>",
+   "sel": "0,2:1",
+   "inputType": "insertCompositionText",
+   "isComposing": false,
+   "data": "한"
+  },
+  {
+   "type": "COMMIT",
+   "now": 8175,
+   "why": "close:input-after-end",
+   "leaves": [
+    "ab:0|<br>|한:0"
+   ],
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한</span></p>"
+  },
+  {
+   "type": "compositionstart",
+   "now": 8176,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한</span></p>",
+   "sel": "0,2,0:1",
+   "data": ""
+  },
+  {
+   "type": "ZONE_OPEN",
+   "now": 8176
+  },
+  {
+   "type": "compositionupdate",
+   "now": 8176,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한</span></p>",
+   "sel": "0,2,0:1",
+   "data": "ㄱ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 8176,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한</span></p>",
+   "sel": "0,2,0:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ㄱ"
+  },
+  {
+   "type": "input",
+   "now": 8176,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한ㄱ</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ㄱ"
+  },
+  {
+   "type": "keydown",
+   "now": 8427,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한ㄱ</span></p>",
+   "sel": "0,2,0:2",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 8427,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한ㄱ</span></p>",
+   "sel": "0,2,0:2",
+   "data": "그"
+  },
+  {
+   "type": "beforeinput",
+   "now": 8427,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한ㄱ</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "그"
+  },
+  {
+   "type": "input",
+   "now": 8427,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한그</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "그"
+  },
+  {
+   "type": "keydown",
+   "now": 8685,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한그</span></p>",
+   "sel": "0,2,0:2",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 8685,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한그</span></p>",
+   "sel": "0,2,0:2",
+   "data": "글"
+  },
+  {
+   "type": "beforeinput",
+   "now": 8685,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한그</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "글"
+  },
+  {
+   "type": "input",
+   "now": 8685,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "글"
+  },
+  {
+   "type": "keydown",
+   "now": 9198,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 9198,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "글"
+  },
+  {
+   "type": "compositionend",
+   "now": 9198,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "data": "글"
+  },
+  {
+   "type": "input",
+   "now": 9198,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": false,
+   "data": "글"
+  },
+  {
+   "type": "COMMIT",
+   "now": 9199,
+   "why": "close:input-after-end",
+   "leaves": [
+    "ab:0|<br>|한글:0"
+   ],
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>"
+  },
+  {
+   "type": "keydown",
+   "now": 9199,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "key": " ",
+   "keyCode": 32,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 9199,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글</span></p>",
+   "sel": "0,2,0:2",
+   "inputType": "insertText",
+   "isComposing": false,
+   "data": " "
+  },
+  {
+   "type": "input",
+   "now": 9199,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글 </span></p>",
+   "sel": "0,2,0:3",
+   "inputType": "insertText",
+   "isComposing": false,
+   "data": " "
+  },
+  {
+   "type": "COMMIT",
+   "now": 9199,
+   "why": "input",
+   "leaves": [
+    "ab:0|<br>|한글 :0"
+   ],
+   "html": "<p><span data-lexical-text=\"true\">ab</span><br><span data-lexical-text=\"true\">한글 </span></p>"
+  }
+ ],
+ "notes": "launch[hangul open=0>0 conv=0x0>0x0 smode=0x0>0x0 acts=vkhangul,setconv] warmups=1 warm[hangul open=0>1 conv=0x0>0x1 smode=0x8>0x8 acts=vkhangul] keys[hangul open=1>1 conv=0x1>0x1 smode=0x8>0x8 acts=none]",
+ "browserVersion": "155.0",
+ "placed": true
+}
