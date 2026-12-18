@@ -1,0 +1,461 @@
+{
+ "run": "WT-msime-chromium-ja-boldedge-plain-ctl-r1",
+ "bname": "chromium",
+ "lang": "ja",
+ "mode": "ctl",
+ "steps": [
+  "n i h",
+  "o n",
+  "RET"
+ ],
+ "env": {
+  "SETUP": "boldedge",
+  "INJECT": "",
+  "IME": "msime"
+ },
+ "fin": {
+  "mode": "ctl",
+  "paras": [
+   "abcdにほｎef"
+  ],
+  "text": "abcdにほｎef",
+  "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+  "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36"
+ },
+ "errs": [],
+ "log": [
+  {
+   "type": "START",
+   "now": 50,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "ua": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+   "ctl": true
+  },
+  {
+   "type": "keydown",
+   "now": 2110,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": null,
+   "key": "Unidentified",
+   "keyCode": 22,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "mousedown",
+   "now": 2862,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": null
+  },
+  {
+   "type": "focusin",
+   "now": 2863,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": null,
+   "target": "__warm"
+  },
+  {
+   "type": "keydown",
+   "now": 3581,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "compositionstart",
+   "now": 3581,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0",
+   "data": ""
+  },
+  {
+   "type": "compositionupdate",
+   "now": 3581,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0",
+   "data": "ｋ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 3581,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ｋ"
+  },
+  {
+   "type": "input",
+   "now": 3583,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ｋ"
+  },
+  {
+   "type": "keydown",
+   "now": 3771,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 3773,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0-null:1",
+   "data": "か"
+  },
+  {
+   "type": "beforeinput",
+   "now": 3773,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0-null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "か"
+  },
+  {
+   "type": "input",
+   "now": 3773,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "か"
+  },
+  {
+   "type": "keydown",
+   "now": 3966,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 3968,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0-null:1",
+   "data": "か"
+  },
+  {
+   "type": "beforeinput",
+   "now": 3968,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0-null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "か"
+  },
+  {
+   "type": "input",
+   "now": 3968,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "か"
+  },
+  {
+   "type": "compositionend",
+   "now": 3968,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "data": "か"
+  },
+  {
+   "type": "keydown",
+   "now": 4148,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "key": "Backspace",
+   "keyCode": 8,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "beforeinput",
+   "now": 4148,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:1",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "input",
+   "now": 4149,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0",
+   "inputType": "deleteContentBackward",
+   "isComposing": false,
+   "data": null
+  },
+  {
+   "type": "focusout",
+   "now": 4645,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:0",
+   "target": "__warm"
+  },
+  {
+   "type": "mousedown",
+   "now": 4797,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:6"
+  },
+  {
+   "type": "focusin",
+   "now": 4797,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "null:6",
+   "target": "ed"
+  },
+  {
+   "type": "SETUP_PLACED",
+   "now": 5262,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>"
+  },
+  {
+   "type": "KEYS_START",
+   "now": 6843
+  },
+  {
+   "type": "keydown",
+   "now": 6879,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": false,
+   "ctrl": false
+  },
+  {
+   "type": "compositionstart",
+   "now": 6879,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2",
+   "data": ""
+  },
+  {
+   "type": "compositionupdate",
+   "now": 6879,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2",
+   "data": "ｎ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 6879,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cd</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ｎ"
+  },
+  {
+   "type": "input",
+   "now": 6880,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:3",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "ｎ"
+  },
+  {
+   "type": "keydown",
+   "now": 7129,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:3",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 7131,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:3",
+   "data": "に"
+  },
+  {
+   "type": "beforeinput",
+   "now": 7131,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:3",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "に"
+  },
+  {
+   "type": "input",
+   "now": 7131,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdに</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:3",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "に"
+  },
+  {
+   "type": "keydown",
+   "now": 7385,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdに</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:3",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 7387,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdに</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:3",
+   "data": "にｈ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 7387,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdに</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:3",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にｈ"
+  },
+  {
+   "type": "input",
+   "now": 7387,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにｈ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:4",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にｈ"
+  },
+  {
+   "type": "keydown",
+   "now": 7897,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにｈ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:4",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 7899,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにｈ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:4",
+   "data": "にほ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 7899,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにｈ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:4",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にほ"
+  },
+  {
+   "type": "input",
+   "now": 7900,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:4",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にほ"
+  },
+  {
+   "type": "keydown",
+   "now": 8151,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:4",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 8152,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:4",
+   "data": "にほｎ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 8152,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:4",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にほｎ"
+  },
+  {
+   "type": "input",
+   "now": 8153,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:5",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にほｎ"
+  },
+  {
+   "type": "keydown",
+   "now": 8664,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:5",
+   "key": "Process",
+   "keyCode": 229,
+   "isComposing": true,
+   "ctrl": false
+  },
+  {
+   "type": "compositionupdate",
+   "now": 8666,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:5",
+   "data": "にほｎ"
+  },
+  {
+   "type": "beforeinput",
+   "now": 8666,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:2-0,1,0:5",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にほｎ"
+  },
+  {
+   "type": "input",
+   "now": 8666,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:5",
+   "inputType": "insertCompositionText",
+   "isComposing": true,
+   "data": "にほｎ"
+  },
+  {
+   "type": "compositionend",
+   "now": 8666,
+   "html": "<p><span data-lexical-text=\"true\">ab</span><strong data-lexical-text=\"true\">cdにほｎ</strong><span data-lexical-text=\"true\">ef</span></p>",
+   "sel": "0,1,0:5",
+   "data": "にほｎ"
+  }
+ ],
+ "notes": "launch[imeon open=0>1 conv=0x19>0x19 smode=0x8>0x8 acts=vkimeon,setopen] warmups=1 warm[imeon open=1>1 conv=0x9>0x19 smode=0x8>0x8 acts=setconv] keys[imeon open=1>1 conv=0x9>0x19 smode=0x8>0x8 acts=setconv]",
+ "browserVersion": "153.0.8010.12",
+ "placed": true
+}
