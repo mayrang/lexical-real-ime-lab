@@ -1,0 +1,78 @@
+<!doctype html>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>close experiment control (no Lexical)</title>
+<body style="margin:0;font:15px sans-serif;height:100vh;overflow:hidden">
+<div id="bar" style="position:absolute;left:0;top:94px;width:100%;height:36px"><button id="btn" type="button" aria-label="noop" style="position:absolute;left:8px;top:0;width:44px;height:36px">.</button></div>
+<div id="ed" contenteditable="true" spellcheck="false" style="position:absolute;left:20px;top:137px;width:304px;min-height:90px;padding:8px;border:1px solid #999;outline:none"></div>
+<script>
+// 2026-12-20 "close experiment": a plain contenteditable. While a composition is open, the page does ONE thing
+// (?m= or ?exp=) 450 ms after the last composition/input event, once:
+//   none       nothing
+//   caretsame  write the DOM caret where it already is
+//   caretstart write the DOM caret at the start of the line
+//   blur       ed.blur(), ed.focus(), put the caret back
+//   node       replace the text node that holds the caret with a new one (same text), put the caret back
+//   undo       document.execCommand('undo')
+// ?rec=<run> posts the record to :3031 (iPhone / Galaxy runners). window.__zt = {log, dump()} (Windows runner).
+// ?setup=after: the line is "ab", caret at its end (placed 450 ms after the first pointer release).
+const q = new URLSearchParams(location.search);
+const run = q.get('rec'), setup = q.get('setup') || 'empty';
+const MQ = (q.get('m') || q.get('exp') || 'none').split(',');
+const M = MQ[0] || 'none', QUIET = Number(MQ[1]) || 450, COUNT = Number(MQ[2]) || 0;
+// ?m=undo,450,3 = 450 ms after the 3rd composition update (or the 3rd insertText when the keyboard sends no composition events)
+const ed = document.getElementById('ed');
+if (/iPhone/.test(navigator.userAgent)) ed.style.minHeight = '182px';
+ed.innerHTML = setup === 'after' ? '<p>ab</p>' : '<p><br></p>';
+const log = [{type: 'START', ua: navigator.userAgent, m: M}];
+const path = n => { const p = []; while (n && n !== ed) { p.unshift([...n.parentNode.childNodes].indexOf(n)); n = n.parentNode; } return p; };
+const selInfo = () => { const s = getSelection(); if (!s.rangeCount) return null; return {ap: JSON.stringify(path(s.anchorNode)), an: '', ao: s.anchorOffset, fo: s.focusOffset}; };
+const act = () => { const a = document.activeElement; return a ? a.nodeName + (a.id ? '#' + a.id : '') : 'null'; };
+let composing = false, ends = 0, starts = 0, fired = false, timer = 0, placed = false, updates = 0, inserts = 0;
+const place = () => {
+  const p = ed.querySelector('p'); const t = p.firstChild;
+  if (t.nodeType === 3) getSelection().setBaseAndExtent(t, t.length, t, t.length); else getSelection().setBaseAndExtent(p, 0, p, 0);
+  log.push({type: 'SETUP_PLACED', html: ed.innerHTML, sel: selInfo()});
+};
+for (const t of ['pointerup', 'mouseup', 'touchend']) ed.addEventListener(t, () => { if (!placed) { placed = true; setTimeout(place, 450); } }, true);
+const METHODS = {
+  none() {},
+  caretsame() { const s = getSelection(); s.setBaseAndExtent(s.focusNode, s.focusOffset, s.focusNode, s.focusOffset); },
+  caretstart() { const p = ed.querySelector('p'); const t = p.firstChild; getSelection().setBaseAndExtent(t, 0, t, 0); },
+  blur() { const s = getSelection(); const n = s.focusNode, o = s.focusOffset; ed.blur(); log.push({type: 'M_blurred', data: act() + ' ends=' + ends, html: ed.innerHTML, sel: selInfo()}); ed.focus(); if (n && n.isConnected) getSelection().setBaseAndExtent(n, Math.min(o, n.length ?? o), n, Math.min(o, n.length ?? o)); },
+  node() { const s = getSelection(); const n = s.focusNode, o = s.focusOffset; if (!n || n.nodeType !== 3) { log.push({type: 'M_skip', data: 'caret not in a text node'}); return; }
+    const t = document.createTextNode(n.data); n.parentNode.replaceChild(t, n); getSelection().setBaseAndExtent(t, o, t, o); },
+  undo() { const ok = document.execCommand('undo'); log.push({type: 'M_exec', data: 'execCommand(undo)=' + ok}); },
+};
+const fire = () => {
+  if (fired || !composing && starts > 0 && M !== 'none') { if (!fired) { fired = true; log.push({type: 'METHOD_SKIPPED', data: 'no open composition (starts=' + starts + ' ends=' + ends + ')', html: ed.innerHTML, sel: selInfo()}); } return; }
+  fired = true;
+  log.push({type: 'METHOD_BEFORE', data: `${M} composing=${composing} starts=${starts} ends=${ends} active=${act()}`, html: ed.innerHTML, sel: selInfo()});
+  try { METHODS[M](); } catch (e) { log.push({type: 'M_error', data: String(e).slice(0, 200)}); }
+  log.push({type: 'METHOD_AFTER', data: `${M} composing=${composing} starts=${starts} ends=${ends} active=${act()}`, html: ed.innerHTML, sel: selInfo()});
+  setTimeout(() => log.push({type: 'METHOD_LATER', data: `${M} composing=${composing} starts=${starts} ends=${ends} active=${act()}`, html: ed.innerHTML, sel: selInfo()}), 300);
+};
+const arm = () => { if (fired || !placed) return; if (COUNT && (starts > 0 ? updates : inserts) < COUNT) return; clearTimeout(timer); timer = setTimeout(fire, QUIET); };
+for (const t of ['keydown', 'keyup', 'compositionstart', 'compositionupdate', 'compositionend', 'beforeinput', 'input', 'textInput'])
+  ed.addEventListener(t, e => {
+    if (t === 'compositionstart') { composing = true; starts++; } else if (t === 'compositionend') { composing = false; ends++; }
+    if (t === 'compositionupdate') updates++; if (t === 'input' && e.inputType === 'insertText') inserts++;
+    log.push({type: t, data: e.data ?? null, inputType: e.inputType || '', key: e.key, keyCode: e.keyCode, isComposing: e.isComposing, html: ed.innerHTML, sel: selInfo(),
+      ranges: e.getTargetRanges ? e.getTargetRanges().map(r => ({sc: JSON.stringify(path(r.startContainer)), so: r.startOffset, eo: r.endOffset})) : undefined});
+    if (t === 'compositionupdate' || t === 'input' || t === 'compositionstart') arm();
+  }, true);
+for (const t of ['focus', 'blur']) ed.addEventListener(t, () => log.push({type: 'ED_' + t, html: ed.innerHTML, sel: selInfo()}));
+const paras = () => [...ed.childNodes].map(p => p.textContent);
+window.__zt = {log, dump: () => ({leaves: JSON.stringify(paras()), paras: paras(), text: ed.innerText, html: ed.innerHTML, m: M, fired, starts, ends})};
+if (run) {
+  let sent = '';
+  setInterval(() => {
+    const r = el => { const b = el.getBoundingClientRect(); return {h: b.height, w: b.width, x: b.left, y: b.top}; };
+    const body = JSON.stringify({run, log, nofix: false, final: {html: ed.innerHTML, lex: {text: ed.innerText, json: JSON.stringify(paras().map(t => ({children: [{type: 'text', text: t, format: 0}]})))}},
+      geo: {bold: r(document.getElementById('btn')), ed: r(ed), ih: innerHeight, iw: innerWidth, oh: outerHeight, ow: outerWidth, sx: screenX, sy: screenY}, snap: {text: ed.innerText}});
+    if (body === sent) return; sent = body;
+    fetch(`http://${location.hostname}:3031/`, {method: 'POST', body}).catch(() => {});
+  }, 700);
+}
+</script>
+</body>
