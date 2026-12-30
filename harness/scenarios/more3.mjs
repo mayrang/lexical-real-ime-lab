@@ -14,7 +14,9 @@ import {toks} from './vocab.mjs';
 /** Runs in the page (self-contained). Only DOM calls on the editor element; no network, no storage. @param {[string, boolean, string, number]} arg [editor selector, isLexical, rd, n] */
 export function installRd([sel, isLexical, rd, rdn]) {
   const say = (t, o = {}) => { (window.__log ??= []).push({t, ts: performance.now(), ...o}); };
-  if (isLexical) { say('RD_NOOP', {rd}); return 'noop'; }
+  // The runner empties window.__log after the setup, just before the keys: the two marker lines are written at the first keydown.
+  const late = (t, o) => document.addEventListener('keydown', () => say(t, o), {capture: true, once: true});
+  if (isLexical) { late('RD_NOOP', {rd}); return 'noop'; }
   const ed = document.querySelector(sel);
   if (!ed) { say('RD_ERR', {msg: 'no editor element'}); return 'error'; }
   const gs = () => document.getSelection();
@@ -65,7 +67,7 @@ export function installRd([sel, isLexical, rd, rdn]) {
     else run(id);
   }, true);
   window.addEventListener('error', (e) => say('RD_ERR', {msg: String(e.message).slice(0, 200)}));
-  say('RD_READY', {rd, rdn, text: t(), off: off(), html: ed.innerHTML.slice(0, 80)});
+  late('RD_READY', {rd, rdn, text: t(), off: off(), html: ed.innerHTML.slice(0, 80)});   // the state right after the install
   return 'ready';
 }
 
